@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faro agenda pet — O pet virando compromisso marcado</title>
+  <meta name="description" content="Agenda e gestão para banho e tosa. Comece hoje com 14 dias de graça, sem cartão de crédito." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 68' fill='none'%3E%3Cpath d='M18 12C10 12 6 20 6 28C6 34 10 37 14 37C18 37 21 32 21 24C21 17 19 12 18 12ZM18 12C24 10 32 12 35 19C37 23 41 24 44 24C46 24 47 26 46 29C44 34 39 36 33 36C24 36 18 42 18 52V58C18 61 20 63 23 63C26 63 28 61 28 58V53C28 50 30 48 33 48C36 48 38 50 38 53V58C38 61 40 63 43 63C46 63 48 61 48 58V44C48 41 50 39 53 39C56 39 58 41 58 44V58C58 61 60 63 63 63H73C77 63 80 60 80 56V25C80 21 77 18 73 18H46' stroke='%236A4BF0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M64 11V25M57 18H71' stroke='%236A4BF0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://faroagendapet.com.br/" />
+  <meta name="theme-color" content="#6A4BF0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://faroagendapet.com.br/" />
+  <meta property="og:title" content="Faro agenda pet — O pet virando compromisso marcado" />
+  <meta property="og:description" content="Agenda, pacotes e caixa do seu banho e tosa em um só lugar. 14 dias grátis, sem cartão." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1581888227599-779811939961?auto=format&fit=crop&w=1200&h=630&q=80" />
+
+  <!-- Google Fonts: Geist (400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            faro: {
+              primary: '#6A4BF0',
+              primaryHover: '#5939E3',
+              night: '#22184F',
+              lilac: '#B9A8FF',
+              lavender: '#DCD3FF',
+              mist: '#F4F1FF',
+              border: '#E3DEF5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Geist', system-ui, -apple-system, sans-serif;
+      background-color: #F4F1FF;
+      color: #22184F;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .tracking-tight-title {
+      letter-spacing: -0.025em;
+    }
+
+    .badge-caps {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .faro-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E3DEF5;
+      border-radius: 16px;
+    }
+
+    .faro-card-sm {
+      background-color: #FFFFFF;
+      border: 1px solid #E3DEF5;
+      border-radius: 12px;
+    }
+
+    /* Transição suave para acordeão FAQ */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .faq-item.open .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-[#F4F1FF] text-[#22184F] selection:bg-[#DCD3FF] selection:text-[#22184F]">
+
+  <!-- ==================== NAVBAR FIXA TRANSLÚCIDA ==================== -->
+  <header class="sticky top-0 z-40 bg-[#F4F1FF]/85 backdrop-blur-md border-b border-[#E3DEF5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logotipo Oficial Faro (SVG Horizontal) -->
+      <a href="#" class="flex items-center gap-3 focus:outline-none group" aria-label="Faro agenda pet">
+        <svg class="w-11 h-9 shrink-0" viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cachorro de perfil em linha contínua terminando em agenda com + -->
+          <path d="M18 12C10 12 6 20 6 28C6 34 10 37 14 37C18 37 21 32 21 24C21 17 19 12 18 12ZM18 12C24 10 32 12 35 19C37 23 41 24 44 24C46 24 47 26 46 29C44 34 39 36 33 36C24 36 18 42 18 52V58C18 61 20 63 23 63C26 63 28 61 28 58V53C28 50 30 48 33 48C36 48 38 50 38 53V58C38 61 40 63 43 63C46 63 48 61 48 58V44C48 41 50 39 53 39C56 39 58 41 58 44V58C58 61 60 63 63 63H73C77 63 80 60 80 56V25C80 21 77 18 73 18H46" stroke="#6A4BF0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Olho do cachorro -->
+          <circle cx="29" cy="21" r="2.7" fill="#6A4BF0"/>
+          <!-- Sinal de + na agenda -->
+          <path d="M64 11V25M57 18H71" stroke="#6A4BF0" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <div class="leading-none">
+          <span class="block text-[22px] font-semibold text-[#22184F] tracking-[-0.03em]">Faro</span>
+          <span class="block text-[11px] font-medium text-[#6A4BF0] tracking-[-0.01em] mt-0.5">agenda pet</span>
+        </div>
+      </a>
+
+      <!-- Links de Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#22184F]/80">
+        <a href="#preview-interativo" class="hover:text-[#6A4BF0] transition-colors">O App</a>
+        <a href="#carteirinha-tutor" class="hover:text-[#6A4BF0] transition-colors">QR Code</a>
+        <a href="#planos" class="hover:text-[#6A4BF0] transition-colors">Planos</a>
+      </nav>
+
+      <!-- Ações Direita -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openSignupModal('Faro Completo')" class="hidden sm:inline-flex px-3.5 py-2 text-sm font-medium text-[#22184F] hover:text-[#6A4BF0] transition-colors rounded-xl">
+          Entrar
+        </button>
+        <button onclick="openSignupModal('Faro Completo')" class="px-4 py-2.5 text-xs sm:text-sm font-medium text-white bg-[#6A4BF0] hover:bg-[#5939E3] transition-colors rounded-xl">
+          Começar 14 dias grátis
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <section class="pt-6 pb-14 sm:pt-10 sm:pb-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Banner Hero Minimalista no Topo: Foto da mulher trabalhando + Frase + Botões -->
+      <div class="relative rounded-[28px] overflow-hidden border border-[#E3DEF5] bg-[#22184F]">
+        <img 
+          src="https://images.unsplash.com/photo-1581888227599-779811939961?auto=format&fit=crop&w=1400&q=85" 
+          onerror="this.src='https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1400&q=85'" 
+          alt="Mulher trabalhando feliz no banho e tosa com celular na mão" 
+          class="w-full h-[460px] sm:h-[540px] object-cover object-center opacity-80"
+        />
+        <!-- Gradiente sutil para leitura limpa -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#22184F] via-[#22184F]/60 to-transparent sm:bg-gradient-to-r sm:from-[#22184F]/95 sm:via-[#22184F]/65 sm:to-transparent"></div>
+
+        <!-- Conteúdo Minimalista sobre a Foto -->
+        <div class="absolute inset-0 flex items-end sm:items-center p-6 sm:p-12 lg:p-16">
+          <div class="max-w-xl space-y-5">
+            <span class="inline-block badge-caps text-[11px] font-semibold px-3 py-1 rounded-full bg-white/15 text-[#B9A8FF] backdrop-blur-xs">
+              14 dias grátis • Sem cartão
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-semibold text-white leading-[1.08] tracking-[-0.03em]">
+              O pet virando compromisso marcado.
+            </h1>
+
+            <p class="text-sm sm:text-lg text-white/85 leading-relaxed">
+              Agenda, pacotes e caixa do seu banho e tosa em um só lugar.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <button onclick="openSignupModal('Faro Completo')" class="px-7 py-3.5 rounded-xl bg-[#6A4BF0] hover:bg-[#5939E3] text-white font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2">
+                <span>Começar 14 dias grátis</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloco abaixo: Prévia Interativa por dentro do app -->
+      <div id="preview-interativo" class="mt-14 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="badge-caps text-[11px] font-semibold text-[#6A4BF0]">Por dentro do app</span>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-[#22184F] leading-tight">
+            Simples de usar com uma mão só.
+          </h2>
+          <ul class="space-y-2.5 text-sm text-[#22184F]/80 pt-1">
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] shrink-0"></i>
+              <span>Aviso de "Pronto!" no WhatsApp em 1 toque</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] shrink-0"></i>
+              <span>Controle de pacotes (4/4) sem dar banho de graça</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] shrink-0"></i>
+              <span>Extras da banheira e caixa do dia sem complicação</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="max-w-md mx-auto bg-white border border-[#E3DEF5] rounded-[24px] p-4 sm:p-5">
+            
+            <!-- Cabeçalho do App no Mockup -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-[#E3DEF5]">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-[#F4F1FF] border border-[#E3DEF5] flex items-center justify-center">
+                  <svg class="w-5 h-4" viewBox="0 0 88 68" fill="none">
+                    <path d="M18 12C10 12 6 20 6 28C6 34 10 37 14 37C18 37 21 32 21 24C21 17 19 12 18 12ZM18 12C24 10 32 12 35 19C37 23 41 24 44 24C46 24 47 26 46 29C44 34 39 36 33 36C24 36 18 42 18 52V58C18 61 20 63 23 63C26 63 28 61 28 58V53C28 50 30 48 33 48C36 48 38 50 38 53V58C38 61 40 63 43 63C46 63 48 61 48 58V44C48 41 50 39 53 39C56 39 58 41 58 44V58C58 61 60 63 63 63H73C77 63 80 60 80 56V25C80 21 77 18 73 18H46" stroke="#6A4BF0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="29" cy="21" r="3" fill="#6A4BF0"/>
+                    <path d="M64 11V25M57 18H71" stroke="#6A4BF0" stroke-width="5.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs text-[#22184F]/60 leading-none">Banho &amp; Tosa da Ana</p>
+                  <p class="text-sm font-semibold text-[#22184F] mt-0.5">Hoje, sábado 28</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F4F1FF] text-[#6A4BF0] border border-[#E3DEF5]">
+                Toque para testar
+              </span>
+            </div>
+
+            <!-- Seletor de Abas Interativas -->
+            <div class="grid grid-cols-3 gap-1.5 bg-[#F4F1FF] p-1 rounded-xl my-3.5 border border-[#E3DEF5]">
+              <button onclick="switchAppTab('agenda')" id="tab-btn-agenda" class="app-tab-btn py-2 px-2 rounded-lg text-xs font-semibold bg-white text-[#22184F] border border-[#E3DEF5] transition-all">
+                Agenda de Hoje
+              </button>
+              <button onclick="switchAppTab('pacotes')" id="tab-btn-pacotes" class="app-tab-btn py-2 px-2 rounded-lg text-xs font-medium text-[#22184F]/70 hover:text-[#22184F] transition-all">
+                Pacotes (4/4)
+              </button>
+              <button onclick="switchAppTab('caixa')" id="tab-btn-caixa" class="app-tab-btn py-2 px-2 rounded-lg text-xs font-medium text-[#22184F]/70 hover:text-[#22184F] transition-all">
+                Caixa do Dia
+              </button>
+            </div>
+
+            <!-- CONTEÚDO ABA 1: AGENDA DE HOJE -->
+            <div id="app-tab-agenda" class="space-y-2.5">
+              <!-- Card 1: Mel -->
+              <div class="p-3 rounded-xl bg-white border border-[#E3DEF5] border-l-4 border-l-amber-500">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/F4F1FF/6A4BF0?text=Mel'" alt="Mel Shih-tzu" class="w-9 h-9 rounded-full object-cover border border-[#E3DEF5] shrink-0" />
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-[#22184F]/60">09:00</span>
+                        <span class="text-sm font-semibold text-[#22184F]">Mel • Shih-tzu</span>
+                      </div>
+                      <p class="text-xs text-[#22184F]/70 mt-0.5">Banho e tosa higiênica</p>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
+                    Clubinho 4/4 • Renovar!
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card 2: Thor -->
+              <div class="p-3 rounded-xl bg-white border border-[#E3DEF5] border-l-4 border-l-[#6A4BF0]">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/F4F1FF/6A4BF0?text=Thor'" alt="Thor Labrador" class="w-9 h-9 rounded-full object-cover border border-[#E3DEF5] shrink-0" />
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-[#22184F]/60">10:30</span>
+                        <span class="text-sm font-semibold text-[#22184F]">Thor • Labrador</span>
+                      </div>
+                      <p class="text-xs text-[#22184F]/70 mt-0.5" id="thor-services-label">Banho • + Hidratação (R$ 20)</p>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#F4F1FF] text-[#6A4BF0] border border-[#DCD3FF] shrink-0">
+                    No Banho
+                  </span>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-[#E3DEF5] flex items-center justify-between">
+                  <span class="text-[11px] text-[#22184F]/60">Extra lançado na banheira</span>
+                  <button onclick="toggleExtraDesembolo()" id="btn-extra-thor" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-[#F4F1FF] hover:bg-[#DCD3FF]/50 text-[#6A4BF0] transition-colors">
+                    + Desembolo (R$ 15)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 3: Belinha -->
+              <div class="p-3 rounded-xl bg-white border border-[#E3DEF5] border-l-4 border-l-emerald-600">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://images.unsplash.com/photo-1591769225440-811ad7d6eab3?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/F4F1FF/6A4BF0?text=Belinha'" alt="Belinha Poodle" class="w-9 h-9 rounded-full object-cover border border-[#E3DEF5] shrink-0" />
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-[#22184F]/60">14:00</span>
+                        <span class="text-sm font-semibold text-[#22184F]">Belinha • Poodle</span>
+                      </div>
+                      <p class="text-xs text-[#22184F]/70 mt-0.5">Banho avulso • Pago no Pix</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Pronto!
+                  </span>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-[#E3DEF5] flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-[#22184F]/65">Tutor: Luiz Marin</span>
+                  <button onclick="showWhatsappPreview()" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-[#6A4BF0] hover:bg-[#5939E3] text-white transition-colors">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>Avisar no WhatsApp</span>
+                  </button>
+                </div>
+
+                <!-- Prévia da mensagem pronta do WhatsApp -->
+                <div id="whatsapp-preview-box" class="hidden mt-2.5 p-2.5 rounded-lg bg-[#F4F1FF] border border-[#DCD3FF] text-xs text-[#22184F]">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-semibold text-[#6A4BF0]">Mensagem pronta (R$ 0,00 de taxa):</span>
+                    <button onclick="showWhatsappPreview()" class="text-[#22184F]/50 hover:text-[#22184F]">Fechar</button>
+                  </div>
+                  <p class="leading-relaxed italic">"Oi Luiz! A Belinha já terminou o banho e está pronta esperando você aqui no pet shop. 🐾"</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTEÚDO ABA 2: PACOTES (CLUBINHO) -->
+            <div id="app-tab-pacotes" class="hidden space-y-2.5">
+              <!-- Pacote 1: Mel 4/4 -->
+              <div class="p-3 rounded-xl bg-white border border-[#E3DEF5]">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-sm font-semibold text-[#22184F]">Mel • Shih-tzu</p>
+                    <p class="text-xs text-[#22184F]/65">Tutora: Mariana Silva</p>
+                  </div>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
+                    4 de 4 banhos
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 my-2.5">
+                  <span class="w-3 h-3 rounded-full bg-[#6A4BF0]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#6A4BF0]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#6A4BF0]"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                  <span class="text-[11px] text-amber-800 font-medium ml-1">Último banho do pacote!</span>
+                </div>
+                <button onclick="openSignupModal('Faro Completo')" class="w-full py-1.5 px-3 rounded-lg bg-[#F4F1FF] hover:bg-[#DCD3FF]/50 text-[#6A4BF0] text-xs font-medium transition-colors">
+                  Enviar link de renovação no WhatsApp
+                </button>
+              </div>
+
+              <!-- Pacote 2: Bob (Simulador No-Show) -->
+              <div class="p-3 rounded-xl bg-white border border-[#E3DEF5]">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-sm font-semibold text-[#22184F]">Bob • Golden Retriever</p>
+                    <p class="text-xs text-[#22184F]/65">Tutor: Carlos Andrade</p>
+                  </div>
+                  <span id="bob-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#F4F1FF] text-[#6A4BF0] border border-[#DCD3FF]">
+                    3 de 4 banhos
+                  </span>
+                </div>
+                <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-[#E3DEF5]">
+                  <div class="flex items-center gap-1.5" id="bob-dots">
+                    <span class="w-3 h-3 rounded-full bg-[#6A4BF0]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#6A4BF0]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#6A4BF0]"></span>
+                    <span class="w-3 h-3 rounded-full border border-[#E3DEF5] bg-[#F4F1FF]"></span>
+                  </div>
+                  <button onclick="simulateNoShow()" id="btn-noshow" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition-colors">
+                    Faltou sem avisar (No-Show)
+                  </button>
+                </div>
+                <p id="noshow-feedback" class="hidden text-[11px] text-emerald-700 mt-2 font-medium">
+                  ✓ Banho descontado automaticamente conforme regra do pacote.
+                </p>
+              </div>
+            </div>
+
+            <!-- CONTEÚDO ABA 3: CAIXA DO DIA -->
+            <div id="app-tab-caixa" class="hidden space-y-2.5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                  <span class="text-[11px] font-medium text-emerald-800">Entrou hoje</span>
+                  <p class="text-lg font-semibold text-emerald-900 mt-0.5">R$ 345,00</p>
+                  <span class="text-[10px] text-emerald-700">Pix e Cartão</span>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+                  <span class="text-[11px] font-medium text-amber-800">A receber</span>
+                  <p class="text-lg font-semibold text-amber-900 mt-0.5">R$ 65,00</p>
+                  <span class="text-[10px] text-amber-700">1 tutor pendente</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-white border border-[#E3DEF5] flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] text-[#22184F]/60">Saídas rápidas do dia</span>
+                  <p class="text-sm font-semibold text-[#22184F]" id="caixa-saidas">R$ 0,00</p>
+                </div>
+                <button onclick="addQuickExpense()" id="btn-quick-expense" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#F4F1FF] hover:bg-[#DCD3FF]/50 text-[#6A4BF0] transition-colors">
+                  - Galão Shampoo (R$ 45)
+                </button>
+              </div>
+              <p id="expense-feedback" class="hidden text-[11px] text-[#6A4BF0] font-medium px-1">
+                ✓ Saída registrada! Saldo líquido do dia atualizado na hora.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 2. SEÇÃO DE IDENTIFICAÇÃO E SOLUÇÃO DAS DORES ==================== -->
+  <section class="py-16 sm:py-24 px-4 sm:px-6 bg-white border-y border-[#E3DEF5]">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Cabeçalho Minimalista + Foto -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+        <div class="lg:col-span-6 space-y-3">
+          <span class="badge-caps text-[11px] font-semibold text-[#6A4BF0]">Sem caderno rabiscado</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-[#22184F] leading-tight">
+            Mais tempo com os pets. Menos dor de cabeça no balcão.
+          </h2>
+          <p class="text-sm sm:text-base text-[#22184F]/70 leading-relaxed">
+            O Faro resolve os quatro problemas que mais tiram o lucro e o descanso de quem trabalha no banho e tosa.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden border border-[#E3DEF5] bg-[#F4F1FF]">
+            <img 
+              src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80" 
+              onerror="this.src='https://placehold.co/900x520/F4F1FF/22184F?text=Banho+e+Tosa'" 
+              alt="Profissional de banho e tosa cuidando de um cachorro" 
+              class="w-full h-60 sm:h-68 object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Minimalista: Dor -> Solução -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
+        <!-- Dor 1 -> Solução 1 -->
+        <div class="rounded-2xl border border-[#E3DEF5] bg-[#F4F1FF]/40 p-5 space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="x" class="w-3 h-3"></i>
+            </span>
+            <div>
+              <h3 class="text-base font-semibold text-[#22184F]">Pacote perdido no papel</h3>
+              <p class="text-xs sm:text-sm text-[#22184F]/70 mt-0.5">Perder a conta e acabar dando banho de graça.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[#E3DEF5] flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#6A4BF0] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </span>
+            <p class="text-xs sm:text-sm text-[#22184F] font-medium">
+              Selo <strong>Clubinho 4/4</strong> e link de renovação pronto no WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dor 2 -> Solução 2 -->
+        <div class="rounded-2xl border border-[#E3DEF5] bg-[#F4F1FF]/40 p-5 space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="x" class="w-3 h-3"></i>
+            </span>
+            <div>
+              <h3 class="text-base font-semibold text-[#22184F]">Extras esquecidos na banheira</h3>
+              <p class="text-xs sm:text-sm text-[#22184F]/70 mt-0.5">Fazer hidratação ou desembolo e esquecer de cobrar.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[#E3DEF5] flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#6A4BF0] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </span>
+            <p class="text-xs sm:text-sm text-[#22184F] font-medium">
+              Botões rápidos de <strong>+ Hidratação</strong> e <strong>+ Desembolo</strong> que somam sozinhos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dor 3 -> Solução 3 -->
+        <div class="rounded-2xl border border-[#E3DEF5] bg-[#F4F1FF]/40 p-5 space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="x" class="w-3 h-3"></i>
+            </span>
+            <div>
+              <h3 class="text-base font-semibold text-[#22184F]">Horário vago por esquecimento</h3>
+              <p class="text-xs sm:text-sm text-[#22184F]/70 mt-0.5">Tutores que esquecem o dia e deixam buraco na agenda.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[#E3DEF5] flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#6A4BF0] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </span>
+            <p class="text-xs sm:text-sm text-[#22184F] font-medium">
+              Avisos prontos no WhatsApp em 1 toque, <strong>sem taxa por mensagem</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dor 4 -> Solução 4 -->
+        <div class="rounded-2xl border border-[#E3DEF5] bg-[#F4F1FF]/40 p-5 space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="x" class="w-3 h-3"></i>
+            </span>
+            <div>
+              <h3 class="text-base font-semibold text-[#22184F]">Caixa misturado no fim do dia</h3>
+              <p class="text-xs sm:text-sm text-[#22184F]/70 mt-0.5">Não saber quanto entrou nem quem ficou devendo Pix.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[#E3DEF5] flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#6A4BF0] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </span>
+            <p class="text-xs sm:text-sm text-[#22184F] font-medium">
+              Resumo claro de <strong>Entrou hoje</strong>, <strong>A receber</strong> e saídas rápidas.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. OS 4 PILARES DO FARO ==================== -->
+  <section id="como-funciona" class="py-16 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-xl mb-10">
+        <span class="badge-caps text-[11px] font-semibold text-[#6A4BF0]">Como funciona</span>
+        <h2 class="text-3xl sm:text-4xl font-semibold text-[#22184F] mt-2">
+          Tudo o que importa no dia a dia.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Pilar 1 -->
+        <div class="faro-card p-6">
+          <div class="w-10 h-10 rounded-xl bg-[#F4F1FF] border border-[#E3DEF5] flex items-center justify-center text-[#6A4BF0] mb-4">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold text-[#22184F]">Feito para o celular</h3>
+          <p class="text-xs sm:text-sm text-[#22184F]/70 leading-relaxed mt-2">
+            Mude o status do banho e lance extras direto da banheira em segundos.
+          </p>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="faro-card p-6">
+          <div class="w-10 h-10 rounded-xl bg-[#F4F1FF] border border-[#E3DEF5] flex items-center justify-center text-[#6A4BF0] mb-4">
+            <i data-lucide="repeat" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold text-[#22184F]">Pacotes sem erro</h3>
+          <p class="text-xs sm:text-sm text-[#22184F]/70 leading-relaxed mt-2">
+            Alerta automático no banho 4/4 e desconto de falta (No-Show) em 1 toque.
+          </p>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="faro-card p-6">
+          <div class="w-10 h-10 rounded-xl bg-[#F4F1FF] border border-[#E3DEF5] flex items-center justify-center text-[#6A4BF0] mb-4">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold text-[#22184F]">WhatsApp sem taxa</h3>
+          <p class="text-xs sm:text-sm text-[#22184F]/70 leading-relaxed mt-2">
+            Mensagens prontas usando seu próprio WhatsApp, com custo zero por envio.
+          </p>
+        </div>
+
+        <!-- Pilar 4 -->
+        <div class="faro-card p-6">
+          <div class="w-10 h-10 rounded-xl bg-[#F4F1FF] border border-[#E3DEF5] flex items-center justify-center text-[#6A4BF0] mb-4">
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold text-[#22184F]">Caixa sem complicação</h3>
+          <p class="text-xs sm:text-sm text-[#22184F]/70 leading-relaxed mt-2">
+            Saiba exatamente quanto entrou hoje e quem falta pagar antes de fechar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ECOSSISTEMA DO TUTOR & CARTEIRINHA QR CODE ==================== -->
+  <section id="carteirinha-tutor" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#22184F] text-white">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      
+      <!-- Texto Minimalista (7 colunas) -->
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-block badge-caps text-[11px] font-semibold px-3 py-1 rounded-full bg-white/10 text-[#B9A8FF]">
+          App do Tutor &amp; QR Code
+        </span>
+
+        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-white leading-[1.12]">
+          Organiza seu balcão. Encanta o tutor na coleira.
+        </h2>
+
+        <p class="text-sm sm:text-base text-white/80 leading-relaxed max-w-lg">
+          Sem baixar nenhum app, o tutor acompanha o pacote pelo link e ganha a <strong class="text-white font-medium">Carteirinha com QR Code</strong> para colocar na coleira.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2 text-xs text-white/85">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10">
+            <i data-lucide="qr-code" class="w-4 h-4 text-[#B9A8FF]"></i> Tag na coleira
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#B9A8FF]"></i> Marca do seu pet shop
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#B9A8FF]"></i> Saldo do pacote online
+          </span>
+        </div>
+      </div>
+
+      <!-- Preview Interativo da Carteirinha da Belinha (5 colunas) -->
+      <div class="lg:col-span-5">
+        <div id="belinha-card" class="max-w-sm mx-auto bg-white text-[#22184F] rounded-[22px] p-5 border border-[#E3DEF5] transition-all">
+          
+          <!-- Topo da Carteirinha -->
+          <div class="flex items-center justify-between pb-3.5 border-b border-[#E3DEF5]">
+            <div class="flex items-center gap-2">
+              <svg class="w-6 h-5" viewBox="0 0 88 68" fill="none">
+                <path d="M18 12C10 12 6 20 6 28C6 34 10 37 14 37C18 37 21 32 21 24C21 17 19 12 18 12ZM18 12C24 10 32 12 35 19C37 23 41 24 44 24C46 24 47 26 46 29C44 34 39 36 33 36C24 36 18 42 18 52V58C18 61 20 63 23 63C26 63 28 61 28 58V53C28 50 30 48 33 48C36 48 38 50 38 53V58C38 61 40 63 43 63C46 63 48 61 48 58V44C48 41 50 39 53 39C56 39 58 41 58 44V58C58 61 60 63 63 63H73C77 63 80 60 80 56V25C80 21 77 18 73 18H46" stroke="#6A4BF0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="29" cy="21" r="3" fill="#6A4BF0"/>
+                <path d="M64 11V25M57 18H71" stroke="#6A4BF0" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+              <span class="text-xs font-medium text-[#22184F]/65">Identificado via <strong class="text-[#22184F]">Faro</strong></span>
+            </div>
+
+            <!-- Interruptor Interativo: Em casa / Modo Perdido -->
+            <button onclick="toggleLostMode()" id="lost-mode-toggle" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors">
+              <span id="lost-mode-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+              <span id="lost-mode-label">Status: Em casa</span>
+            </button>
+          </div>
+
+          <!-- Banner Alerta Modo Perdido (Oculto por padrão) -->
+          <div id="lost-mode-banner" class="hidden mt-3.5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-900">
+            <div class="flex items-center gap-2 font-semibold text-xs">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-red-600 shrink-0"></i>
+              <span>ALERTA: PET PERDIDO!</span>
+            </div>
+            <p class="text-[11px] text-red-800 mt-1 leading-relaxed">
+              Se você encontrou a Belinha, toque no botão abaixo para avisar o tutor imediatamente.
+            </p>
+          </div>
+
+          <!-- Perfil da Belinha -->
+          <div class="flex items-center justify-between gap-3 mt-4">
+            <div class="flex items-center gap-3">
+              <img 
+                src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=160&q=80" 
+                onerror="this.src='https://placehold.co/160x160/F4F1FF/6A4BF0?text=Belinha'" 
+                alt="Foto da Belinha" 
+                class="w-14 h-14 rounded-2xl object-cover border border-[#E3DEF5] shrink-0"
+              />
+              <div>
+                <h3 class="text-lg font-semibold text-[#22184F] leading-tight">Belinha</h3>
+                <p class="text-xs text-[#22184F]/70 mt-0.5">Shih-tzu • Fêmea • 6 kg</p>
+                <span class="inline-block mt-1 text-[11px] font-medium px-2 py-0.5 rounded bg-[#F4F1FF] text-[#6A4BF0]">
+                  Vacinas em dia
+                </span>
+              </div>
+            </div>
+
+            <!-- Mini QR Code SVG Ilustrativo -->
+            <div class="p-2 rounded-xl bg-[#F4F1FF] border border-[#E3DEF5] text-center shrink-0" title="QR Code da coleira">
+              <i data-lucide="qr-code" class="w-9 h-9 text-[#22184F]"></i>
+              <span class="block text-[9px] font-semibold text-[#22184F]/60 mt-0.5">TAG COLEIRA</span>
+            </div>
+          </div>
+
+          <!-- Dados do Tutor e Ação -->
+          <div class="mt-4 pt-3.5 border-t border-[#E3DEF5] space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#22184F]/65">Tutor responsável</span>
+              <span class="inline-flex items-center gap-1.5 font-semibold text-[#22184F]">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" onerror="this.src='https://placehold.co/80x80/DCD3FF/22184F?text=L'" alt="Luiz Marin" class="w-5 h-5 rounded-full object-cover" />
+                Luiz Marin
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#22184F]/65">Pet shop parceiro</span>
+              <span class="font-medium text-[#6A4BF0]">Banho &amp; Tosa da Ana</span>
+            </div>
+
+            <button onclick="openSignupModal('Faro Completo')" id="belinha-cta-btn" class="w-full mt-2 py-2.5 px-4 rounded-xl bg-[#6A4BF0] hover:bg-[#5939E3] text-white text-xs font-medium transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+              <span>Chamar tutor no WhatsApp</span>
+            </button>
+          </div>
+
+          <p class="text-center text-[11px] text-[#22184F]/55 mt-3">
+            Clique em <strong>"Status: Em casa"</strong> acima para simular o Modo Perdido
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 3. PLANOS E PREÇOS ==================== -->
+  <section id="planos" class="py-16 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="badge-caps text-[11px] font-semibold text-[#6A4BF0]">Planos</span>
+        <h2 class="text-3xl sm:text-4xl font-semibold text-[#22184F] mt-2 leading-tight">
+          14 dias de graça.<br />
+          <span class="text-[#6A4BF0]">Sem cartão.</span>
+        </h2>
+
+        <!-- Toggle Mensal / Anual -->
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-white border border-[#E3DEF5] mt-6">
+          <button onclick="setBillingCycle('monthly')" id="bill-btn-monthly" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#22184F] text-white transition-all">
+            Mensal
+          </button>
+          <button onclick="setBillingCycle('annual')" id="bill-btn-annual" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#22184F]/75 hover:text-[#22184F] transition-all flex items-center gap-1.5">
+            <span>Anual</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F4F1FF] text-[#6A4BF0] border border-[#DCD3FF]">
+              2 meses grátis
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards dos 2 Planos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        
+        <!-- Plano 1: Faro Essencial -->
+        <div class="faro-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xl font-semibold text-[#22184F]">Faro Essencial</h3>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-[#F4F1FF] text-[#22184F]/75 border border-[#E3DEF5]">
+                Para sair do caderno
+              </span>
+            </div>
+            <p class="text-sm text-[#22184F]/70 mt-2">
+              Ideal para quem está começando agora e quer organizar a agenda e os contatos.
+            </p>
+
+            <div class="my-6 pb-6 border-b border-[#E3DEF5]">
+              <div class="flex items-baseline gap-1">
+                <span class="text-sm font-medium text-[#22184F]/70">R$</span>
+                <span class="text-4xl font-semibold text-[#22184F] tracking-[-0.03em]" id="price-essencial">19,90</span>
+                <span class="text-sm text-[#22184F]/65">/ mês</span>
+              </div>
+              <p class="text-xs text-[#6A4BF0] font-medium mt-1" id="subprice-essencial">
+                Primeiros 14 dias de graça • Cobrança só no 15º dia
+              </p>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-[#22184F]/85">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span>Aviso no WhatsApp em 1 clique</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span>Resumo do caixa do dia</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span>Carteirinha do Pet com QR Code</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openSignupModal('Faro Essencial')" class="w-full mt-8 py-3.5 px-5 rounded-xl bg-[#F4F1FF] hover:bg-[#DCD3FF]/60 text-[#22184F] border border-[#E3DEF5] font-semibold text-sm transition-colors">
+            Testar 14 dias grátis
+          </button>
+        </div>
+
+        <!-- Plano 2: Faro Completo (Destaque) -->
+        <div class="bg-white rounded-[16px] border-2 border-[#6A4BF0] p-6 sm:p-8 flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xl font-semibold text-[#22184F]">Faro Completo</h3>
+              <span class="badge-caps text-[10px] font-semibold px-3 py-1 rounded-full bg-[#6A4BF0] text-white">
+                Mais escolhido
+              </span>
+            </div>
+            <p class="text-sm text-[#22184F]/70 mt-2">
+              Tudo o que você precisa para não perder dinheiro, evitar faltas e fidelizar clientes.
+            </p>
+
+            <div class="my-6 pb-6 border-b border-[#E3DEF5]">
+              <div class="flex items-baseline gap-1">
+                <span class="text-sm font-medium text-[#22184F]/70">R$</span>
+                <span class="text-4xl font-semibold text-[#22184F] tracking-[-0.03em]" id="price-completo">39,90</span>
+                <span class="text-sm text-[#22184F]/65">/ mês</span>
+              </div>
+              <p class="text-xs text-[#6A4BF0] font-medium mt-1" id="subprice-completo">
+                Primeiros 14 dias de graça • Cobrança só no 15º dia
+              </p>
+            </div>
+
+            <p class="text-xs font-semibold text-[#22184F] mb-3">Tudo do Faro Essencial, mais:</p>
+            <ul class="space-y-3.5 text-sm text-[#22184F]/90">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span><strong>Pacotes ilimitados</strong> com alerta de renovação (4/4)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span>Regra de falta (<strong>No-Show</strong>) em 1 toque e alerta de pacote no sábado</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span><strong>Checklist de extras na banheira</strong> (+ Hidratação, + Desembolo)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span>Todos os atalhos de WhatsApp editáveis (Lembrar amanhã, Cobrar, Renovar)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span><strong>Caixa completo</strong> (Pix/Cartão/Dinheiro, Devedores e lançamento de saídas)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span>Carteirinha Pública personalizada com o <strong>logo do seu pet shop</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#6A4BF0] mt-0.5 shrink-0"></i>
+                <span>Painel completo do tutor (fotos do banho, histórico e botão de renovar pacote)</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openSignupModal('Faro Completo')" class="w-full mt-8 py-3.5 px-5 rounded-xl bg-[#6A4BF0] hover:bg-[#5939E3] text-white font-semibold text-sm transition-colors">
+            Começar 14 dias de graça
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Banner de Ancoragem -->
+      <div class="mt-8 p-5 sm:p-6 rounded-2xl bg-white border border-[#E3DEF5] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#F4F1FF] border border-[#E3DEF5] flex items-center justify-center text-[#6A4BF0] shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <p class="text-sm text-[#22184F]/85">
+            <strong class="text-[#22184F] font-semibold">O Faro se paga sozinho:</strong> se ele evitar apenas 1 banho fantasma ou 2 hidratações esquecidas no mês, sua mensalidade já está paga com sobra.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 6. FAQ (PERGUNTAS FREQUENTES) ==================== -->
+  <section id="duvidas" class="py-16 sm:py-20 px-4 sm:px-6 bg-white border-t border-[#E3DEF5]">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="badge-caps text-[11px] font-semibold text-[#6A4BF0]">Dúvidas frequentes</span>
+        <h2 class="text-3xl sm:text-4xl font-semibold text-[#22184F] mt-2">
+          Respostas diretas para você começar tranquila
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Pergunta 1 -->
+        <div class="faq-item rounded-2xl bg-[#F4F1FF]/50 border border-[#E3DEF5] overflow-hidden open">
+          <button onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#22184F]">
+            <span>Preciso cadastrar cartão de crédito para usar os 14 dias de graça?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-[#6A4BF0] shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-5 pb-5 text-sm text-[#22184F]/75 leading-relaxed">
+                Não! Você cria sua conta apenas com o nome do pet shop, seu nome, WhatsApp e e-mail. Você usa o sistema completo por 14 dias sem compromisso e, só no 15º dia, escolhe se quer pagar via Pix ou cartão.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pergunta 2 -->
+        <div class="faq-item rounded-2xl bg-[#F4F1FF]/50 border border-[#E3DEF5] overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#22184F]">
+            <span>Vou pagar taxa extra pelas mensagens enviadas no WhatsApp?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-[#6A4BF0] shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-5 pb-5 text-sm text-[#22184F]/75 leading-relaxed">
+                Zero! O Faro não cobra por mensagem nem exige API paga. Ao tocar em "Avisar no WhatsApp" ou "Lembrar amanhã", ele abre o seu próprio WhatsApp (no celular ou computador) já com o número do tutor e a mensagem prontinha — você só aperta enviar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pergunta 3 -->
+        <div class="faq-item rounded-2xl bg-[#F4F1FF]/50 border border-[#E3DEF5] overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#22184F]">
+            <span>Preciso baixar aplicativo na loja ou ter computador no balcão?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-[#6A4BF0] shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-5 pb-5 text-sm text-[#22184F]/75 leading-relaxed">
+                Não precisa de computador e não ocupa memória do celular. O Faro funciona direto no navegador do seu celular (Android ou iPhone) e também no computador. Com 1 toque, você adiciona o ícone do Faro na tela inicial do celular como um aplicativo.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CTA FINAL & RODAPÉ (ROXO-NOITE) ==================== -->
+  <footer class="bg-[#22184F] text-white pt-16 pb-12 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <!-- Bloco CTA Final -->
+      <div class="text-center max-w-xl mx-auto pb-14 border-b border-white/15">
+        <h2 class="text-2xl sm:text-4xl font-semibold text-white leading-tight">
+          Comece hoje seus 14 dias de graça.
+        </h2>
+        <p class="text-sm text-white/75 mt-3">
+          Sem cartão de crédito e sem burocracia.
+        </p>
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="openSignupModal('Faro Completo')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#6A4BF0] hover:bg-[#5939E3] text-white font-semibold text-sm sm:text-base transition-colors">
+            Criar minha conta grátis
+          </button>
+        </div>
+      </div>
+
+      <!-- Rodapé Institucional -->
+      <div class="pt-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <!-- Logotipo Negativo Oficial (Ícone #B9A8FF, Faro #FFFFFF, agenda pet #B9A8FF) -->
+        <a href="#" class="flex items-center gap-3">
+          <svg class="w-10 h-8 shrink-0" viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 12C10 12 6 20 6 28C6 34 10 37 14 37C18 37 21 32 21 24C21 17 19 12 18 12ZM18 12C24 10 32 12 35 19C37 23 41 24 44 24C46 24 47 26 46 29C44 34 39 36 33 36C24 36 18 42 18 52V58C18 61 20 63 23 63C26 63 28 61 28 58V53C28 50 30 48 33 48C36 48 38 50 38 53V58C38 61 40 63 43 63C46 63 48 61 48 58V44C48 41 50 39 53 39C56 39 58 41 58 44V58C58 61 60 63 63 63H73C77 63 80 60 80 56V25C80 21 77 18 73 18H46" stroke="#B9A8FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="29" cy="21" r="2.7" fill="#B9A8FF"/>
+            <path d="M64 11V25M57 18H71" stroke="#B9A8FF" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+          <div class="leading-none">
+            <span class="block text-xl font-semibold text-white tracking-[-0.03em]">Faro</span>
+            <span class="block text-[11px] font-medium text-[#B9A8FF] mt-0.5">agenda pet</span>
+          </div>
+        </a>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-white/70">
+          <a href="#preview-interativo" class="hover:text-white transition-colors">O App</a>
+          <a href="#carteirinha-tutor" class="hover:text-white transition-colors">QR Code</a>
+          <a href="#planos" class="hover:text-white transition-colors">Planos</a>
+          <button onclick="openSignupModal('Faro Completo')" class="inline-flex items-center gap-1.5 text-[#B9A8FF] hover:text-white transition-colors font-medium">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center sm:text-left text-[11px] text-white/45 mt-8">
+        © 2026 Faro agenda pet. O pet virando compromisso marcado.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. MODAL INTERATIVO DE CADASTRO (14 DIAS GRÁTIS) ==================== -->
+  <div id="signup-modal" class="hidden fixed inset-0 z-50 bg-[#22184F]/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E3DEF5] rounded-[20px] max-w-md w-full p-6 sm:p-7 relative animate-fadeIn">
+      <button onclick="closeSignupModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-[#F4F1FF] hover:bg-[#DCD3FF] flex items-center justify-center text-[#22184F] transition-colors" aria-label="Fechar">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Estado 1: Formulário de Cadastro -->
+      <div id="modal-form-state">
+        <span class="badge-caps text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F1FF] text-[#6A4BF0] border border-[#DCD3FF]">
+          Sem cartão de crédito
+        </span>
+        <h3 class="text-2xl font-semibold text-[#22184F] mt-3">
+          Comece seus 14 dias de graça
+        </h3>
+        <p class="text-xs sm:text-sm text-[#22184F]/70 mt-1">
+          Acesso imediato ao painel do seu pet shop. Você só paga no 15º dia se decidir continuar.
+        </p>
+
+        <form onsubmit="handleSignupSubmit(event)" class="mt-5 space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-[#22184F] mb-1">Nome do seu Pet Shop</label>
+            <input type="text" id="input-shop-name" required placeholder="Ex: Banho & Tosa da Ana" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F1FF]/50 border border-[#E3DEF5] text-sm text-[#22184F] placeholder:text-[#22184F]/40 focus:outline-none focus:border-[#6A4BF0]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-[#22184F] mb-1">Seu nome</label>
+              <input type="text" id="input-owner-name" required placeholder="Ex: Ana Paula" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F1FF]/50 border border-[#E3DEF5] text-sm text-[#22184F] placeholder:text-[#22184F]/40 focus:outline-none focus:border-[#6A4BF0]" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#22184F] mb-1">Seu WhatsApp</label>
+              <input type="tel" id="input-whatsapp" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F1FF]/50 border border-[#E3DEF5] text-sm text-[#22184F] placeholder:text-[#22184F]/40 focus:outline-none focus:border-[#6A4BF0]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-[#22184F] mb-1">Plano após os 14 dias de graça</label>
+            <select id="input-plan" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F1FF]/50 border border-[#E3DEF5] text-sm font-medium text-[#22184F] focus:outline-none focus:border-[#6A4BF0]">
+              <option value="Faro Completo">Faro Completo — R$ 39,90/mês (Cobrança só no 15º dia)</option>
+              <option value="Faro Essencial">Faro Essencial — R$ 19,90/mês (Cobrança só no 15º dia)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full mt-2 py-3.5 px-5 rounded-xl bg-[#6A4BF0] hover:bg-[#5939E3] text-white font-semibold text-sm transition-colors">
+            Liberar meu acesso agora
+          </button>
+        </form>
+      </div>
+
+      <!-- Estado 2: Confirmação e Boas-vindas -->
+      <div id="modal-success-state" class="hidden text-center py-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="check" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-[#22184F]" id="success-title">
+          Tudo pronto, Ana!
+        </h3>
+        <p class="text-sm text-[#22184F]/75 mt-2 leading-relaxed" id="success-message">
+          Seus 14 dias de graça no <strong>Faro Completo</strong> já estão ativos. Não pedimos cartão e seus primeiros agendamentos já podem ser marcados agora.
+        </p>
+
+        <div class="mt-5 p-3.5 rounded-xl bg-[#F4F1FF] border border-[#E3DEF5] text-left text-xs text-[#22184F]/85">
+          <p class="font-semibold text-[#6A4BF0] mb-1">Quer ajuda para cadastrar seus primeiros pets?</p>
+          <p>Manda uma foto da sua agenda de hoje ou dos seus pacotes no nosso WhatsApp que a gente lança os primeiros para você.</p>
+        </div>
+
+        <button onclick="closeSignupModal()" class="w-full mt-5 py-3 px-5 rounded-xl bg-[#6A4BF0] hover:bg-[#5939E3] text-white font-semibold text-sm transition-colors">
+          Entrar na minha agenda
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS DE INTERATIVIDADE ==================== -->
+  <script>
+    // Inicializa ícones Lucide
+    lucide.createIcons();
+
+    // 1. Alternância de abas no Mockup Interativo do Hero
+    function switchAppTab(tabName) {
+      const tabs = ['agenda', 'pacotes', 'caixa'];
+      tabs.forEach(t => {
+        const panel = document.getElementById('app-tab-' + t);
+        const btn = document.getElementById('tab-btn-' + t);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.add('bg-white', 'text-[#22184F]', 'font-semibold', 'border', 'border-[#E3DEF5]');
+          btn.classList.remove('text-[#22184F]/70', 'font-medium');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('bg-white', 'text-[#22184F]', 'font-semibold', 'border', 'border-[#E3DEF5]');
+          btn.classList.add('text-[#22184F]/70', 'font-medium');
+        }
+      });
+    }
+
+    // Interação: Lançar extra na banheira (Thor)
+    let thorDesemboloAdded = false;
+    function toggleExtraDesembolo() {
+      const label = document.getElementById('thor-services-label');
+      const btn = document.getElementById('btn-extra-thor');
+      thorDesemboloAdded = !thorDesemboloAdded;
+      if (thorDesemboloAdded) {
+        label.textContent = 'Banho • + Hidratação (R$ 20) • + Desembolo (R$ 15)';
+        btn.textContent = '✓ Desembolo somado';
+        btn.classList.add('bg-[#6A4BF0]', 'text-white');
+        btn.classList.remove('bg-[#F4F1FF]', 'text-[#6A4BF0]');
+      } else {
+        label.textContent = 'Banho • + Hidratação (R$ 20)';
+        btn.textContent = '+ Desembolo (R$ 15)';
+        btn.classList.remove('bg-[#6A4BF0]', 'text-white');
+        btn.classList.add('bg-[#F4F1FF]', 'text-[#6A4BF0]');
+      }
+    }
+
+    // Interação: Prévia da mensagem pronta do WhatsApp (Belinha)
+    function showWhatsappPreview() {
+      const box = document.getElementById('whatsapp-preview-box');
+      box.classList.toggle('hidden');
+    }
+
+    // Interação: Simular No-Show em 1 toque (Bob)
+    let noShowApplied = false;
+    function simulateNoShow() {
+      if (noShowApplied) return;
+      noShowApplied = true;
+      document.getElementById('bob-count-badge').textContent = '4 de 4 banhos';
+      document.getElementById('bob-count-badge').className = 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200';
+      document.getElementById('bob-dots').innerHTML = `
+        <span class="w-3 h-3 rounded-full bg-[#6A4BF0]"></span>
+        <span class="w-3 h-3 rounded-full bg-[#6A4BF0]"></span>
+        <span class="w-3 h-3 rounded-full bg-[#6A4BF0]"></span>
+        <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+      `;
+      document.getElementById('btn-noshow').textContent = 'Descontado';
+      document.getElementById('btn-noshow').disabled = true;
+      document.getElementById('noshow-feedback').classList.remove('hidden');
+    }
+
+    // Interação: Lançar saída rápida no Caixa do Dia
+    let expenseAdded = false;
+    function addQuickExpense() {
+      if (expenseAdded) return;
+      expenseAdded = true;
+      document.getElementById('caixa-saidas').textContent = 'R$ 45,00';
+      document.getElementById('btn-quick-expense').textContent = '✓ Saída lançada';
+      document.getElementById('expense-feedback').classList.remove('hidden');
+    }
+
+    // 2. Alternador Modo Perdido na Carteirinha Pública da Belinha
+    let isLostMode = false;
+    function toggleLostMode() {
+      isLostMode = !isLostMode;
+      const toggleBtn = document.getElementById('lost-mode-toggle');
+      const dot = document.getElementById('lost-mode-dot');
+      const label = document.getElementById('lost-mode-label');
+      const banner = document.getElementById('lost-mode-banner');
+      const ctaBtn = document.getElementById('belinha-cta-btn');
+      const card = document.getElementById('belinha-card');
+
+      if (isLostMode) {
+        toggleBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200 transition-colors';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-red-600 animate-ping';
+        label.textContent = 'Modo Perdido Ativo';
+        banner.classList.remove('hidden');
+        card.classList.add('ring-2', 'ring-red-500');
+        ctaBtn.className = 'w-full mt-2 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2';
+        ctaBtn.innerHTML = '<i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>Enviar minha localização ao tutor</span>';
+      } else {
+        toggleBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-600';
+        label.textContent = 'Status: Em casa';
+        banner.classList.add('hidden');
+        card.classList.remove('ring-2', 'ring-red-500');
+        ctaBtn.className = 'w-full mt-2 py-2.5 px-4 rounded-xl bg-[#6A4BF0] hover:bg-[#5939E3] text-white text-xs font-medium transition-colors flex items-center justify-center gap-2';
+        ctaBtn.innerHTML = '<i data-lucide="phone-call" class="w-3.5 h-3.5"></i><span>Chamar tutor no WhatsApp</span>';
+      }
+      lucide.createIcons();
+    }
+
+    // 3. Toggle Preços Mensal / Anual (2 meses grátis)
+    function setBillingCycle(cycle) {
+      const btnMonthly = document.getElementById('bill-btn-monthly');
+      const btnAnnual = document.getElementById('bill-btn-annual');
+      const priceEssencial = document.getElementById('price-essencial');
+      const priceCompleto = document.getElementById('price-completo');
+      const subEssencial = document.getElementById('subprice-essencial');
+      const subCompleto = document.getElementById('subprice-completo');
+
+      if (cycle === 'annual') {
+        btnAnnual.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#22184F] text-white transition-all flex items-center gap-1.5';
+        btnMonthly.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#22184F]/75 hover:text-[#22184F] transition-all';
+        priceEssencial.textContent = '16,58';
+        priceCompleto.textContent = '33,25';
+        subEssencial.textContent = 'Equivalente no plano anual (2 meses grátis) • 14 dias grátis';
+        subCompleto.textContent = 'Equivalente no plano anual (2 meses grátis) • 14 dias grátis';
+      } else {
+        btnMonthly.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#22184F] text-white transition-all';
+        btnAnnual.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#22184F]/75 hover:text-[#22184F] transition-all flex items-center gap-1.5';
+        priceEssencial.textContent = '19,90';
+        priceCompleto.textContent = '39,90';
+        subEssencial.textContent = 'Primeiros 14 dias de graça • Cobrança só no 15º dia';
+        subCompleto.textContent = 'Primeiros 14 dias de graça • Cobrança só no 15º dia';
+      }
+    }
+
+    // 4. Acordeão FAQ
+    function toggleFaq(buttonEl) {
+      const item = buttonEl.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+
+    // Número que recebe os cadastros (DDI+DDD+número, só dígitos). Ex: 5511999999999
+    const FARO_WHATSAPP = '';
+
+    // 5. Modal de Cadastro (14 dias de graça sem cartão)
+    function openSignupModal(selectedPlan) {
+      const modal = document.getElementById('signup-modal');
+      const formState = document.getElementById('modal-form-state');
+      const successState = document.getElementById('modal-success-state');
+      const planSelect = document.getElementById('input-plan');
+
+      formState.classList.remove('hidden');
+      successState.classList.add('hidden');
+      if (selectedPlan) {
+        planSelect.value = selectedPlan;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeSignupModal() {
+      document.getElementById('signup-modal').classList.add('hidden');
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const ownerName = document.getElementById('input-owner-name').value.trim() || 'Empreendedora';
+      const shopName = document.getElementById('input-shop-name').value.trim() || 'seu pet shop';
+      const plan = document.getElementById('input-plan').value;
+      const whats = document.getElementById('input-whatsapp').value.trim();
+
+      if (FARO_WHATSAPP) {
+        const msg = `Olá! Quero testar o Faro por 14 dias.\n\nPet shop: ${shopName}\nNome: ${ownerName}\nWhatsApp: ${whats}\nPlano: ${plan}`;
+        window.open(`https://wa.me/${FARO_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+      }
+
+      document.getElementById('success-title').textContent = `Tudo pronto, ${ownerName}!`;
+      document.getElementById('success-message').innerHTML = `Seus 14 dias de graça para o <strong>${shopName.replace(/[<>&"]/g,'')}</strong> no plano <strong>${plan}</strong> já estão ativos. Sem cartão de crédito e sem compromisso.`;
+
+      document.getElementById('modal-form-state').classList.add('hidden');
+      document.getElementById('modal-success-state').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // Fecha modal ao clicar fora
+    document.getElementById('signup-modal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeSignupModal();
+      }
+    });
+  </script>
+</body>
+</html>
