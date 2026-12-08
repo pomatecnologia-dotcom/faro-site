@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Faro agenda pet — O pet virando compromisso marcado</title>
+  <link rel="preload" as="image" href="/hero.webp" type="image/webp" fetchpriority="high" />
   <meta name="description" content="Agenda e gestão para banho e tosa, em breve. Entre na lista de espera e ganhe 1 mês grátis no lançamento." />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -119,10 +120,10 @@
       <!-- Banner Hero Minimalista no Topo: Foto da mulher trabalhando + Frase + Botões -->
       <div class="relative rounded-[28px] overflow-hidden border border-[#E3DEF5] bg-[#22184F]">
         <img 
-          src="https://images.unsplash.com/photo-1581888227599-779811939961?auto=format&fit=crop&w=1400&q=85" 
-          onerror="this.src='https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1400&q=85'" 
-          alt="Mulher trabalhando feliz no banho e tosa com celular na mão" 
-          class="w-full h-[460px] sm:h-[540px] object-cover object-center opacity-80"
+          src="/hero.webp" 
+          width="1920" height="1080" fetchpriority="high" decoding="async"
+          alt="Tosadora conferindo a agenda do dia no celular ao lado de um shih tzu recém-tosado no banho e tosa" 
+          class="w-full h-[460px] sm:h-[540px] object-cover object-[72%_center] sm:object-center opacity-80"
         />
         <!-- Gradiente sutil para leitura limpa -->
         <div class="absolute inset-0 bg-gradient-to-t from-[#22184F] via-[#22184F]/60 to-transparent sm:bg-gradient-to-r sm:from-[#22184F]/95 sm:via-[#22184F]/65 sm:to-transparent"></div>
