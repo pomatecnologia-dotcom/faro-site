@@ -73,19 +73,19 @@
     // So existe na pagina inicial, onde ja ha o formulario de cadastro
     if (typeof window.openSignupModal !== 'function') return;
     if (promoAlreadySeen()) return;
-    if (/[?&]convite=1/.test(location.search)) return; // link de convite ja abre o cadastro
+    if (/[?&](convite=1|campanha=)/.test(location.search)) return; // link de convite ja abre o cadastro
 
     var lastFocus = document.activeElement;
     var overlay = el('div', { 'class': 'faro-promo', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'faro-promo-title' }, [
       '<div class="faro-promo-card">',
       '<button type="button" class="faro-promo-close" data-act="close" aria-label="Fechar">×</button>',
-      '<span class="faro-promo-badge">Condição especial de lançamento</span>',
-      '<p class="faro-promo-big">14 dias<small>grátis</small></p>',
-      '<h2 id="faro-promo-title">Crie sua conta e teste grátis</h2>',
-      '<p>Crie a conta do seu pet shop agora e use o Faro por 14 dias sem pagar.</p>',
-      '<button type="button" class="faro-btn faro-btn-primary" data-act="signup">Quero meus 14 dias grátis</button>',
+      '<span class="faro-promo-badge">Campanha Fundadores</span>',
+      '<p class="faro-promo-big">50 vagas<small>R$ 44,90/mês</small></p>',
+      '<h2 id="faro-promo-title">Seja uma loja fundadora</h2>',
+      '<p>Todos os recursos do Faro, com preço que não sobe enquanto você assinar. Teste 14 dias grátis antes.</p>',
+      '<button type="button" class="faro-btn faro-btn-primary" data-act="signup">Quero ser fundador</button>',
       '<button type="button" class="faro-promo-later" data-act="close">Agora não</button>',
-      '<p class="faro-promo-fine">Você só deixa o nome do pet shop, o seu nome e o WhatsApp.</p>',
+      '<p class="faro-promo-fine">Você só deixa o nome do pet shop, o seu nome, o WhatsApp e o e-mail.</p>',
       '</div>'
     ].join(''));
 
@@ -110,7 +110,7 @@
       if (e.target === overlay) { close(true); return; }
       var act = e.target && e.target.getAttribute && e.target.getAttribute('data-act');
       if (act === 'close') close(true);
-      if (act === 'signup') { close(true); window.openSignupModal('Faro Completo'); }
+      if (act === 'signup') { close(true); window.openSignupModal(); }
     });
 
     document.addEventListener('keydown', onKey);
