@@ -100,7 +100,7 @@
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#22184F]/80">
         <a href="#preview-interativo" class="hover:text-[#6A4BF0] transition-colors">O App</a>
         <a href="#carteirinha-tutor" class="hover:text-[#6A4BF0] transition-colors">QR Code</a>
-        <a href="#planos" class="hover:text-[#6A4BF0] transition-colors">Planos</a>
+        <a href="#planos" class="hover:text-[#6A4BF0] transition-colors">Plano</a>
         <a href="/blog/" class="hover:text-[#6A4BF0] transition-colors">Blog</a>
         <a href="/sobre" class="hover:text-[#6A4BF0] transition-colors">Sobre</a>
         <a href="/faq" class="hover:text-[#6A4BF0] transition-colors">Dúvidas</a>
@@ -783,7 +783,7 @@
           <span class="text-[#6A4BF0]">lojas fundadoras.</span>
         </h2>
 
-        <p class="text-sm text-[#22184F]/70 mt-3">Um plano só, com tudo do Faro Completo, para as 50 primeiras lojas.</p>
+        <p class="text-sm text-[#22184F]/70 mt-3">Um plano só, com todos os recursos do Faro, para as 50 primeiras lojas.</p>
       </div>
 
       <!-- Plano único da campanha Fundadores -->
@@ -797,7 +797,7 @@
               </span>
             </div>
             <p class="text-sm text-[#22184F]/70 mt-2">
-              O Faro Completo, com preço travado para quem chega primeiro.
+              Tudo liberado, com preço travado para quem chega primeiro.
             </p>
 
             <div class="my-6 pb-6 border-b border-[#E3DEF5]">
@@ -945,7 +945,7 @@
           <div class="faq-content">
             <div class="faq-inner">
               <p class="px-5 pb-5 text-sm text-[#22184F]/75 leading-relaxed">
-                É o plano de lançamento do Faro, para as 50 primeiras lojas que assinarem. Custa R$ 44,90 por mês, tem todos os recursos do Faro Completo e o preço não sobe enquanto você mantiver a assinatura. Antes de pagar, você testa por 14 dias, sem cartão.
+                É o plano de lançamento do Faro, para as 50 primeiras lojas que assinarem. Custa R$ 44,90 por mês, tem todos os recursos do Faro e o preço não sobe enquanto você mantiver a assinatura. Antes de pagar, você testa por 14 dias, sem cartão.
               </p>
             </div>
           </div>
@@ -1017,7 +1017,7 @@
         <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-white/70">
           <a href="#preview-interativo" class="hover:text-white transition-colors">O App</a>
           <a href="#carteirinha-tutor" class="hover:text-white transition-colors">QR Code</a>
-          <a href="#planos" class="hover:text-white transition-colors">Planos</a>
+          <a href="#planos" class="hover:text-white transition-colors">Plano</a>
           <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
           <a href="/sobre" class="hover:text-white transition-colors">Sobre</a>
           <a href="/faq" class="hover:text-white transition-colors">Dúvidas</a>
@@ -1297,7 +1297,7 @@
     function hint(t){return '<small class="hint">'+t+'</small>';}
     function admin(){
       if(!S.adm){
-        return '<h3 style="margin-bottom:14px">Administração</h3><button class="card li" style="padding:12px 14px" data-toast="Assinatura do app: plano, faturas e pagamento por Pix ou cartão."><span class="ik" style="background:#6D28D9;color:#fff">'+ic('card')+'</span><span class="tx"><b>Assinatura do app <span class="b g" style="margin-left:4px">Em dia</span></b><small>Plano Completo · próxima cobrança em 07/01</small></span><span class="ch">'+ic('right')+'</span></button>'+
+        return '<h3 style="margin-bottom:14px">Administração</h3><button class="card li" style="padding:12px 14px" data-toast="Assinatura do app: plano, faturas e pagamento por Pix ou cartão."><span class="ik" style="background:#6D28D9;color:#fff">'+ic('card')+'</span><span class="tx"><b>Assinatura do app <span class="b g" style="margin-left:4px">Em dia</span></b><small>Plano Fundadores · próxima cobrança em 07/01</small></span><span class="ch">'+ic('right')+'</span></button>'+
         AG.map(function(g){return '<div class="grp">'+g[0]+'</div><div class="lst">'+g[1].map(function(x){return '<button class="li" data-adm="'+x[0]+'"><span class="gp">'+GRIP+'</span>'+ik(x[2],x[1])+'<span class="tx"><b>'+x[3]+'</b><small>'+x[4]+'</small></span><span class="ch">'+ic('right')+'</span></button>';}).join('')+'</div>';}).join('');
       }
       var x=aitem(S.adm), h='<button class="back" data-adm="">'+ic('left')+'Administração</button><div class="ph">'+ik(x[2],x[1]).replace('class="ik"','class="ik" ')+'<h3>'+x[3]+'</h3></div>';
