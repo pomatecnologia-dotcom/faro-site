@@ -1576,7 +1576,7 @@
 
     // Cadastro: cria a loja direto no SaaS (faro-app). Se o SaaS estiver fora do ar ou lotado, o contato vai para a planilha
     // "Faro - Lista de espera" (o script abaixo), para ninguém se perder.
-    const FARO_API_CADASTRO = 'https://app.faroagendapet.com.br/wp-json/faro/v1/saas/cadastro';
+    const FARO_API_CADASTRO = 'https://app.faroagendapet.com.br/api/faro/v1/saas/cadastro';
     const FARO_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyYDLUZiji2NakZ-D21pQ6DaKpp8DZKeeaXG0thT88hAA-IaoPB8yjrC8S0FJ6T5LBg6Q/exec';
     // Chave PÚBLICA (site key) do Cloudflare Turnstile. Vazia = cadastro direto desligado: tudo cai na lista de espera.
     const FARO_TURNSTILE_SITEKEY = '0x4AAAAAAGsaNaLtJRAQ4La3';
