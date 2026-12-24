@@ -34,6 +34,7 @@
 .fc-card[hidden],.fc-result[hidden],.fc-err[hidden]{display:none}
 .fc-step{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#22184F;margin:0 0 4px}
 .fc-step span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:#6A4BF0;color:#fff;font-size:13px}
+.fc-sep{height:1px;background:#E3DEF5;margin:26px 0 22px}
 .fc-sub{font-size:15px;color:rgba(34,24,79,.75);margin:6px 0 0}
 .fc-field{margin-top:18px}
 .fc-field label{display:block;font-size:15px;font-weight:500;color:#22184F;margin-bottom:8px}
@@ -119,16 +120,16 @@
           <input id="fc-semanas" class="fc-input" type="number" inputmode="numeric" min="1" max="52" step="1" value="50" />
           <p class="fc-hint">Já tiramos umas 2 semanas de folga e feriados. Mude se for o seu caso.</p>
         </div>
-        <button type="button" id="fc-ver" class="fb-btn fc-full">Ver quanto eu perco</button>
-      </section>
-
-      <section class="fc-card" id="fc-lead" hidden aria-labelledby="fc-t2">
-        <p class="fc-step" id="fc-t2"><span>2</span> Falta pouco</p>
-        <p class="fc-sub">Deixe seu contato para ver o resultado.</p>
+        <div class="fc-sep"></div>
+        <p class="fc-step" id="fc-t2"><span>2</span> Dados da sua loja</p>
         <form id="fc-form" novalidate>
           <div class="fc-field">
             <label for="fc-nome">Seu nome</label>
             <input id="fc-nome" class="fc-input" type="text" maxlength="80" autocomplete="name" placeholder="Ex: Ana Paula" required />
+          </div>
+          <div class="fc-field">
+            <label for="fc-loja">Nome da loja</label>
+            <input id="fc-loja" class="fc-input" type="text" maxlength="80" autocomplete="organization" placeholder="Ex: Banho &amp; Tosa da Ana" required />
           </div>
           <div class="fc-field">
             <label for="fc-whats">WhatsApp com DDD</label>
@@ -143,7 +144,7 @@
           </div>
           <p class="fc-priv">Usamos seu contato só para falar com você sobre o resultado e sobre o Faro. Nada de spam. Veja a <a href="/privacidade">Política de Privacidade</a>.</p>
           <p id="fc-err" class="fc-err" role="alert" hidden></p>
-          <button type="submit" id="fc-enviar" class="fb-btn fc-full">Mostrar meu resultado</button>
+          <button type="submit" id="fc-enviar" class="fb-btn fc-full">Calcular</button>
         </form>
       </section>
 
@@ -225,28 +226,25 @@
       b.addEventListener('click', function () { var i = $('fc-faltas'); i.value = Math.max(0, Math.min(200, (parseInt(i.value, 10) || 0) + parseInt(b.getAttribute('data-step'), 10))); if (liberado) { calcular(); } });
     });
     ['fc-faltas', 'fc-valor', 'fc-semanas'].forEach(function (id) { $(id).addEventListener('input', function () { if (liberado) { calcular(); } }); });
-    $('fc-ver').addEventListener('click', function () {
-      if (liberado) { $('fc-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-      var lead = $('fc-lead'); lead.hidden = false; lead.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(function () { $('fc-nome').focus({ preventScroll: true }); }, 400);
-    });
     $('fc-form').addEventListener('submit', async function (e) {
       e.preventDefault();
-      var nome = $('fc-nome').value.trim(), whats = $('fc-whats').value.trim(), email = $('fc-email').value.trim();
+      var r = $('fc-result');
+      if (liberado) { calcular(); r.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      var nome = $('fc-nome').value.trim(), loja = $('fc-loja').value.trim(), whats = $('fc-whats').value.trim(), email = $('fc-email').value.trim();
       erro('');
       if (!nome) { return erro('Digite seu nome.'); }
+      if (!loja) { return erro('Digite o nome da loja.'); }
       if (whats.replace(/\D/g, '').length < 10) { return erro('Digite o WhatsApp com DDD.'); }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { return erro('Digite um e-mail válido.'); }
       var btn = $('fc-enviar'); btn.disabled = true; btn.textContent = 'Calculando...';
       var d = calcular();
       if (!$('fc-site').value) {
-        var resumo = 'Calculadora: ' + d.faltas + ' faltas/semana · ' + brl(d.valor) + ' por banho · ' + d.semanas + ' semanas · perda ' + brl(d.faltas * d.valor * d.semanas) + '/ano';
-        try { await fetch(SHEET, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ shop: 'Calculadora do furo', name: nome, whats: whats, email: email, plan: resumo }) }); } catch (_) {}
+        var resumo = 'Calculadora do furo: ' + d.faltas + ' faltas/semana · ' + brl(d.valor) + ' por banho · ' + d.semanas + ' semanas · perda ' + brl(d.faltas * d.valor * d.semanas) + '/ano';
+        try { await fetch(SHEET, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ shop: loja, name: nome, whats: whats, email: email, plan: resumo }) }); } catch (_) {}
       }
       liberado = true;
-      $('fc-lead').hidden = true;
-      $('fc-ver').textContent = 'Ver meu resultado';
-      var r = $('fc-result'); r.hidden = false; r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      btn.disabled = false; btn.textContent = 'Ver o resultado';
+      r.hidden = false; r.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   })();
   </script>
