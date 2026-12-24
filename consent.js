@@ -82,7 +82,7 @@
       '<span class="faro-promo-badge">Campanha Fundadores</span>',
       '<p class="faro-promo-big">50 vagas<small>R$ 44,90/mês</small></p>',
       '<h2 id="faro-promo-title">Seja uma loja fundadora</h2>',
-      '<p>Todos os recursos do Faro, com preço que não sobe enquanto você assinar. Teste 14 dias grátis antes.</p>',
+      '<p>Todos os recursos do Faro, por um preço único. Teste 14 dias grátis antes.</p>',
       '<button type="button" class="faro-btn faro-btn-primary" data-act="signup">Quero ser fundador</button>',
       '<button type="button" class="faro-promo-later" data-act="close">Agora não</button>',
       '<p class="faro-promo-fine">Você só deixa o nome do pet shop, o seu nome, o WhatsApp e o e-mail.</p>',
