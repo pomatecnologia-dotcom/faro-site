@@ -80,7 +80,7 @@
       '<div class="faro-promo-card">',
       '<button type="button" class="faro-promo-close" data-act="close" aria-label="Fechar">×</button>',
       '<span class="faro-promo-badge">Campanha Fundadores</span>',
-      '<p class="faro-promo-big">50 vagas<small>R$ 44,90/mês</small></p>',
+      '<p class="faro-promo-big">50 vagas<small>R$ <span data-faro-preco="mensal">44,90</span>/mês</small></p>',
       '<h2 id="faro-promo-title">Seja uma loja fundadora</h2>',
       '<p>Todos os recursos do Faro, com preço especial para as 50 primeiras lojas. Teste 14 dias grátis antes.</p>',
       '<button type="button" class="faro-btn faro-btn-primary" data-act="signup">Quero ser fundador</button>',
@@ -115,6 +115,7 @@
 
     document.addEventListener('keydown', onKey);
     document.body.appendChild(overlay);
+    if (window.faroPrecosAplicar) window.faroPrecosAplicar(overlay);
     var cta = overlay.querySelector('[data-act="signup"]');
     if (cta) cta.focus();
   }
@@ -127,6 +128,69 @@
     } else {
       showCookieBanner(afterConsent);
     }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
+/* Faro - preco do Plano Fundadores lido do app (fonte unica: /saas/ > Planos no app).
+ * O valor escrito na pagina fica de reserva: se o app nao responder, nada muda. Os Termos ficam fixos de proposito. */
+(function () {
+  'use strict';
+
+  var URL_PRECOS = 'https://app.faroagendapet.com.br/wp-json/faro/v1/precos';
+  var KEY = 'faro_precos';
+  var MAX_IDADE = 5 * 60 * 1000; // 5 minutos
+  var VALOR = /^\d{1,3}(\.\d{3})*,\d{2}$/;
+  var atual = null;
+
+  function ok(p) { return p && p.mensal && VALOR.test(p.mensal.texto) && (+p.mensal.centavos > 0); }
+  function anualOk(p) { return ok(p) && p.anual && VALOR.test(p.anual.texto) && VALOR.test(p.anual.por_mes); }
+
+  function aplicar(raiz) {
+    var p = atual; if (!ok(p)) return;
+    raiz = raiz || document;
+    var temAnual = anualOk(p);
+    var mapa = { 'mensal': p.mensal.texto, 'anual': temAnual ? p.anual.texto : '', 'anual-mes': temAnual ? p.anual.por_mes : '' };
+    Array.prototype.forEach.call(raiz.querySelectorAll('[data-faro-preco]'), function (el) {
+      var v = mapa[el.getAttribute('data-faro-preco')]; if (v) el.textContent = v;
+    });
+    Array.prototype.forEach.call(raiz.querySelectorAll('[data-faro-anual]'), function (el) { el.hidden = !temAnual; });
+    if (raiz !== document) return;
+    var reais = /R\$ ?\d{1,3}(\.\d{3})*,\d{2}/g, novo = 'R$ ' + p.mensal.texto;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', md.getAttribute('content').replace(reais, novo));
+    Array.prototype.forEach.call(document.querySelectorAll('script[type="application/ld+json"]'), function (s) {
+      var t = s.textContent;
+      var n = t.replace(reais, novo).replace(/"price": "\d+\.\d{2}"/g, '"price": "' + (p.mensal.centavos / 100).toFixed(2) + '"');
+      if (n !== t) s.textContent = n;
+    });
+  }
+  window.faroPrecosAplicar = aplicar;
+
+  function ler() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+
+  function buscar() {
+    if (!window.fetch) return;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var tm = ctl ? setTimeout(function () { ctl.abort(); }, 5000) : 0;
+    fetch(URL_PRECOS, { credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        clearTimeout(tm);
+        if (!ok(d)) return;
+        atual = d;
+        try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+        aplicar();
+      })
+      .catch(function () { clearTimeout(tm); });
+  }
+
+  function start() {
+    var c = ler();
+    if (c && ok(c.d)) { atual = c.d; aplicar(); }
+    if (!c || !c.t || Date.now() - c.t > MAX_IDADE) buscar();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

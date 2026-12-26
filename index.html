@@ -844,9 +844,12 @@
             <div class="my-6 pb-6 border-b border-[#E3DEF5]">
               <div class="flex items-baseline gap-1">
                 <span class="text-sm font-medium text-[#22184F]/70">R$</span>
-                <span class="text-4xl font-semibold text-[#22184F] tracking-[-0.03em]">44,90</span>
+                <span class="text-4xl font-semibold text-[#22184F] tracking-[-0.03em]" data-faro-preco="mensal">44,90</span>
                 <span class="text-sm text-[#22184F]/65">/ mês</span>
               </div>
+              <p class="text-sm text-[#22184F]/80 mt-1" data-faro-anual hidden>
+                ou R$ <span data-faro-preco="anual"></span> por ano (sai a R$ <span data-faro-preco="anual-mes"></span>/mês)
+              </p>
               <p class="text-xs text-[#6A4BF0] font-medium mt-1">
                 14 dias grátis, sem cartão • Preço especial para as 50 primeiras lojas
               </p>
@@ -986,7 +989,7 @@
           <div class="faq-content">
             <div class="faq-inner">
               <p class="px-5 pb-5 text-sm text-[#22184F]/75 leading-relaxed">
-                É o plano de lançamento do Faro, para as 50 primeiras lojas que assinarem. Custa R$ 44,90 por mês, um preço especial que será mantido em 2027, e tem todos os recursos do Faro. Antes de pagar, você testa por 14 dias, sem cartão.
+                É o plano de lançamento do Faro, para as 50 primeiras lojas que assinarem. Custa R$ <span data-faro-preco="mensal">44,90</span> por mês, um preço especial que será mantido em 2027, e tem todos os recursos do Faro. Antes de pagar, você testa por 14 dias, sem cartão.
               </p>
             </div>
           </div>
@@ -1122,7 +1125,7 @@
           <div>
             <input type="hidden" id="input-plan" value="Plano Fundadores" />
             <div class="faro-plano p-3.5 rounded-xl bg-[#F4F1FF] border border-[#E3DEF5] text-xs text-[#22184F]/85">
-              <p class="font-semibold text-[#6A4BF0] mb-1">Plano Fundadores: R$ 44,90/mês</p>
+              <p class="font-semibold text-[#6A4BF0] mb-1">Plano Fundadores: R$ <span data-faro-preco="mensal">44,90</span>/mês</p>
               <p>Só paga se quiser continuar depois dos 14 dias. Para as 50 primeiras lojas que assinarem.</p>
             </div>
           </div>
