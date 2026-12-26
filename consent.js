@@ -139,7 +139,7 @@
 (function () {
   'use strict';
 
-  var URL_PRECOS = 'https://app.faroagendapet.com.br/wp-json/faro/v1/precos';
+  var URL_PRECOS = 'https://app.faroagendapet.com.br/api/faro/v1/precos';
   var KEY = 'faro_precos';
   var MAX_IDADE = 5 * 60 * 1000; // 5 minutos
   var VALOR = /^\d{1,3}(\.\d{3})*,\d{2}$/;
