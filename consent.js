@@ -80,7 +80,7 @@
       '<div class="faro-promo-card">',
       '<button type="button" class="faro-promo-close" data-act="close" aria-label="Fechar">×</button>',
       '<span class="faro-promo-badge">Campanha Fundadores</span>',
-      '<p class="faro-promo-big">35 vagas<small>R$ <span data-faro-preco="mensal">44,90</span>/mês</small></p>',
+      '<p class="faro-promo-big">35 vagas<small>R$ <span data-faro-preco="mensal">42,90</span>/mês</small></p>',
       '<h2 id="faro-promo-title">Seja uma loja fundadora</h2>',
       '<p>Todos os recursos do Faro, com preço especial para as 35 primeiras lojas. Teste 14 dias grátis antes.</p>',
       '<button type="button" class="faro-btn faro-btn-primary" data-act="signup">Quero ser fundador</button>',
