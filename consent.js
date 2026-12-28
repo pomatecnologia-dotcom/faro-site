@@ -208,7 +208,7 @@
 
   var CF_TOKEN = 'd21d08f815554bbc88a008782932a924';
   var GA_ID = 'G-PP2GG2XGQR';
-  var META_PIXEL_ID = ''; // preencher quando o conjunto de dados da Meta existir
+  var META_PIXEL_ID = '1893158181882415'; // conjunto de dados "Faro site" (portfolio POMA)
 
   function addScript(src, attrs) {
     var s = document.createElement('script');
