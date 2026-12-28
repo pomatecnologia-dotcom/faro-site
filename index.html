@@ -83,12 +83,12 @@
     .fd-quote{font-size:17px;line-height:1.6;color:#22184F;margin:10px 0 0}
     .fd-quote::before{content:"\201C"}
     .fd-quote::after{content:"\201D"}
-    .fd-who{display:flex;align-items:center;gap:14px;margin-top:18px}
+    .fd-who{display:flex;align-items:center;gap:12px;margin-top:18px}
     .fd-foto{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #F4F1FF;flex-shrink:0}
     .fd-nome{font-weight:600;font-size:15px;color:#22184F}
-    .fd-loja{font-size:13px;color:rgba(34,24,79,.65);display:flex;align-items:center;gap:6px;margin-top:2px;white-space:nowrap}
-    .fd-logo{width:28px;height:28px}
-    @media (min-width:768px){.fd-card{padding:36px 40px}.fd-quote{font-size:20px}.fd-foto{width:96px;height:96px}.fd-logo{width:34px;height:34px}.fd-nome{font-size:16px}.fd-loja{font-size:14px}}
+    .fd-loja{font-size:13px;color:rgba(34,24,79,.65);margin-top:2px}
+    .fd-logo{width:44px;height:44px;flex-shrink:0}
+    @media (min-width:768px){.fd-card{padding:36px 40px}.fd-quote{font-size:20px}.fd-foto{width:96px;height:96px}.fd-logo{width:52px;height:52px}.fd-nome{font-size:16px}.fd-loja{font-size:14px}}
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Faro agenda pet", "url": "https://faroagendapet.com.br/", "logo": "https://faroagendapet.com.br/favicon.svg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Faro agenda pet", "url": "https://faroagendapet.com.br/", "inLanguage": "pt-BR"}</script>
@@ -547,9 +547,10 @@
               <source srcset="/img/luiz-patitas.webp" type="image/webp" />
               <img class="fd-foto" src="/img/luiz-patitas.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Luiz, dono da Patitas" />
             </picture>
+            <img class="fd-logo" src="/img/logo-patitas.png?v=2" width="112" height="112" loading="lazy" alt="Logo da Patitas" />
             <div>
               <div class="fd-nome">Luiz, dono da Patitas</div>
-              <div class="fd-loja"><img class="fd-logo" src="/img/logo-patitas.png?v=2" width="112" height="112" loading="lazy" alt="Logo da Patitas" />Banho e tosa em Aracruz/ES</div>
+              <div class="fd-loja">Banho e tosa em <span style="white-space:nowrap">Aracruz/ES</span></div>
             </div>
           </figcaption>
         </div>
