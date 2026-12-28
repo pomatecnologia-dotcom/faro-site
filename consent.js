@@ -196,3 +196,59 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* Faro - medicao de visitas
+   - Cloudflare Web Analytics: sem cookies, carrega sempre.
+   - Google Analytics 4 e Pixel da Meta: so depois que a pessoa aceita os cookies no aviso. */
+(function () {
+  'use strict';
+
+  var HOST_OK = /(^|\.)faroagendapet\.com\.br$/.test(location.hostname) && location.hostname.indexOf('app.') !== 0;
+  if (!HOST_OK) return;
+
+  var CF_TOKEN = 'd21d08f815554bbc88a008782932a924';
+  var GA_ID = 'G-PP2GG2XGQR';
+  var META_PIXEL_ID = ''; // preencher quando o conjunto de dados da Meta existir
+
+  function addScript(src, attrs) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    Object.keys(attrs || {}).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+    document.head.appendChild(s);
+  }
+
+  // Cloudflare Web Analytics
+  addScript('https://static.cloudflareinsights.com/beacon.min.js', { defer: '', 'data-cf-beacon': JSON.stringify({ token: CF_TOKEN }) });
+
+  var loaded = false;
+  function loadConsented() {
+    if (loaded) return;
+    loaded = true;
+
+    // Google Analytics 4
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    addScript('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
+
+    // Pixel da Meta (Facebook)
+    if (META_PIXEL_ID) {
+      /* eslint-disable */
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+        t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      /* eslint-enable */
+      window.fbq('init', META_PIXEL_ID);
+      window.fbq('track', 'PageView');
+    }
+  }
+
+  if (window.faroConsent && window.faroConsent.analytics) loadConsented();
+  document.addEventListener('faro:consent', function (e) {
+    if (e.detail && e.detail.analytics) loadConsented();
+  });
+})();
