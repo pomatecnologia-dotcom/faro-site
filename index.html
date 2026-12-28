@@ -75,6 +75,20 @@
     .faq-item.open .faq-icon {
       transform: rotate(180deg);
     }
+
+    /* Depoimento do dono da Patitas */
+    .fd-wrap{max-width:72rem;margin:0 auto}
+    .fd-card{max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:20px;align-items:center;background:#fff;border:1px solid #E3DEF5;border-radius:24px;padding:24px}
+    .fd-tag{display:inline-block;font-size:11px;font-weight:600;color:#6A4BF0;text-transform:uppercase;letter-spacing:.08em}
+    .fd-quote{font-size:17px;line-height:1.6;color:#22184F;margin:10px 0 0}
+    .fd-quote::before{content:"\201C"}
+    .fd-quote::after{content:"\201D"}
+    .fd-who{display:flex;align-items:center;gap:14px;margin-top:18px}
+    .fd-foto{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #F4F1FF;flex-shrink:0}
+    .fd-nome{font-weight:600;font-size:15px;color:#22184F}
+    .fd-loja{font-size:13px;color:rgba(34,24,79,.65);display:flex;align-items:center;gap:6px;margin-top:2px;white-space:nowrap}
+    .fd-logo{width:24px;height:24px}
+    @media (min-width:768px){.fd-card{padding:36px 40px}.fd-quote{font-size:20px}.fd-foto{width:96px;height:96px}.fd-logo{width:28px;height:28px}.fd-nome{font-size:16px}.fd-loja{font-size:14px}}
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Faro agenda pet", "url": "https://faroagendapet.com.br/", "logo": "https://faroagendapet.com.br/favicon.svg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Faro agenda pet", "url": "https://faroagendapet.com.br/", "inLanguage": "pt-BR"}</script>
@@ -517,6 +531,29 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+
+  <!-- ==================== DEPOIMENTO: QUEM FAZ O FARO ==================== -->
+  <section class="pb-14 sm:pb-20 px-4 sm:px-6" aria-labelledby="fd-titulo">
+    <div class="fd-wrap">
+      <figure class="fd-card">
+        <div>
+          <span class="fd-tag" id="fd-titulo">Feito dentro de um banho e tosa de verdade</span>
+          <blockquote class="fd-quote">Aqui na Patitas o pacote era no caderno. O cliente chegava perguntando ‘meu pacote já venceu?’ e eu não sabia responder sem folhear tudo. Já teve pacote que venceu e eu nem cobrei a renovação. Fiz o Faro para resolver isso na minha loja: abro o cliente e vejo na hora quantos banhos faltam.</blockquote>
+          <figcaption class="fd-who">
+            <picture>
+              <source srcset="/img/luiz-patitas.webp" type="image/webp" />
+              <img class="fd-foto" src="/img/luiz-patitas.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Luiz, dono da Patitas e criador do Faro" />
+            </picture>
+            <div>
+              <div class="fd-nome">Luiz, dono da Patitas</div>
+              <div class="fd-loja"><img class="fd-logo" src="/img/logo-patitas.png" width="200" height="200" loading="lazy" alt="Logo da Patitas" />Banho e tosa em Aracruz/ES</div>
+            </div>
+          </figcaption>
+        </div>
+      </figure>
     </div>
   </section>
 
