@@ -59,6 +59,11 @@
 .fc-r-big{font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:8px 0 0;color:#fff}
 .fc-r-mes{font-size:18px;font-weight:600;color:#B9A8FF;margin:8px 0 0}
 .fc-r-conta{font-size:13px;color:rgba(255,255,255,.6);margin:10px 0 0}
+.fc-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;margin-top:20px;padding:16px 20px;min-height:56px;border-radius:14px;background:#1FA855;color:#fff;font-size:17px;font-weight:700;line-height:1.25;text-decoration:none;box-shadow:0 10px 24px -12px rgba(31,168,85,.8)}
+.fc-wa:hover{background:#1A9449}
+.fc-wa:focus-visible{outline:3px solid #B9A8FF;outline-offset:3px}
+.fc-wa svg{flex-shrink:0;width:24px;height:24px}
+.fc-wa-note{font-size:13px;line-height:1.45;color:rgba(255,255,255,.75);margin:10px 0 0}
 .fc-r-um{font-size:15px;line-height:1.5;color:rgba(255,255,255,.9);margin:16px 0 0}
 .fc-r-um:empty{display:none}
 .fc-r-faro{margin-top:20px;padding:18px 16px;border-radius:18px;background:rgba(255,255,255,.08);text-align:left;font-size:15px;line-height:1.55;color:rgba(255,255,255,.88)}
@@ -153,6 +158,11 @@
         <p class="fc-r-big" id="fc-ano">R$ 0</p>
         <p class="fc-r-mes" id="fc-mes"></p>
         <p class="fc-r-conta" id="fc-conta"></p>
+        <a class="fc-wa" id="fc-wa" href="https://wa.me/5527999616454" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
+          <span>Falar com o Faro no WhatsApp</span>
+        </a>
+        <p class="fc-wa-note">A sua conta já vai escrita na mensagem. É só apertar enviar.</p>
         <p class="fc-r-um" id="fc-um"></p>
         <div class="fc-r-faro">
           <p><strong>Lembrete na véspera é o que mais ajuda a diminuir faltas.</strong> O Faro mostra os lembretes de amanhã e deixa a mensagem pronta para mandar no WhatsApp, sem caderno e sem esquecer ninguém.</p>
@@ -199,7 +209,8 @@
   (function () {
     var SHEET = 'https://script.google.com/macros/s/AKfycbyYDLUZiji2NakZ-D21pQ6DaKpp8DZKeeaXG0thT88hAA-IaoPB8yjrC8S0FJ6T5LBg6Q/exec';
     var $ = function (id) { return document.getElementById(id); };
-    var liberado = false;
+    var WHATS_FARO = '5527999616454';
+    var liberado = false, lead = null, clicou = false;
     var brl = function (n) { return 'R$ ' + Math.round(n).toLocaleString('pt-BR'); };
     var num = function (id, min, max) { var v = parseFloat(String($(id).value).replace(',', '.')); if (isNaN(v)) { v = 0; } return Math.min(max, Math.max(min, v)); };
     function dados() { return { faltas: Math.round(num('fc-faltas', 0, 200)), valor: num('fc-valor', 0, 5000), semanas: Math.round(num('fc-semanas', 1, 52)) }; }
@@ -212,6 +223,7 @@
         $('fc-mes').textContent = 'Agenda sem furo. Parabéns, isso é raro!';
         $('fc-conta').textContent = '';
         $('fc-um').textContent = '';
+        atualizarWhats(d);
         return d;
       }
       $('fc-r-label').textContent = 'Por ano, as faltas levam';
@@ -219,8 +231,33 @@
       $('fc-mes').textContent = 'Isso dá ' + brl(ano / 12) + ' por mês.';
       $('fc-conta').textContent = 'Conta: ' + d.faltas + (d.faltas === 1 ? ' falta' : ' faltas') + ' × ' + brl(d.valor) + ' × ' + d.semanas + ' semanas.';
       $('fc-um').textContent = 'Se você salvar só 1 desses horários por semana, são ' + brl(d.valor * d.semanas) + ' a mais no ano.';
+      atualizarWhats(d);
       return d;
     }
+    // Mensagem pronta para o WhatsApp do Faro, com a perda que a pessoa acabou de calcular
+    function mensagemWhats(d) {
+      var quem = lead ? 'Aqui é ' + lead.name + ' (' + lead.shop + '). ' : '';
+      var ano = d.faltas * d.valor * d.semanas;
+      if (!ano) { return 'Oi, Faro! ' + quem + 'Fiz a calculadora do furo e quero conhecer o Faro.'; }
+      return 'Oi, Faro! ' + quem + 'Fiz a calculadora do furo: com ' + d.faltas + (d.faltas === 1 ? ' falta' : ' faltas') + ' por semana, estou perdendo ' + brl(ano) + ' por ano (' + brl(ano / 12) + ' por mês). Quero ver como o Faro me ajuda a diminuir isso.';
+    }
+    function atualizarWhats(d) {
+      $('fc-wa').href = 'https://wa.me/' + WHATS_FARO + '?text=' + encodeURIComponent(mensagemWhats(d));
+    }
+    // Marca na planilha (uma vez) que a pessoa clicou para falar no WhatsApp
+    $('fc-wa').addEventListener('click', function () {
+      var d = dados(), ano = d.faltas * d.valor * d.semanas;
+      atualizarWhats(d);
+      if (clicou || !lead) { return; }
+      clicou = true;
+      var corpo = new URLSearchParams({ shop: lead.shop, name: lead.name, whats: lead.whats, email: lead.email, plan: 'Clicou no WhatsApp da calculadora · perda ' + brl(ano) + '/ano' });
+      var foi = false;
+      try { foi = navigator.sendBeacon && navigator.sendBeacon(SHEET, corpo); } catch (_) {}
+      if (!foi) { try { fetch(SHEET, { method: 'POST', mode: 'no-cors', keepalive: true, body: corpo }); } catch (_) {} }
+      // Analytics só existe se a pessoa aceitou os cookies
+      try { if (window.gtag) { window.gtag('event', 'whatsapp_calculadora', { value: Math.round(ano), currency: 'BRL' }); } } catch (_) {}
+      try { if (window.fbq) { window.fbq('track', 'Contact'); } } catch (_) {}
+    });
     function erro(msg) { var e = $('fc-err'); e.textContent = msg; e.hidden = !msg; }
     document.querySelectorAll('.fc-sbtn').forEach(function (b) {
       b.addEventListener('click', function () { var i = $('fc-faltas'); i.value = Math.max(0, Math.min(200, (parseInt(i.value, 10) || 0) + parseInt(b.getAttribute('data-step'), 10))); if (liberado) { calcular(); } });
@@ -237,11 +274,13 @@
       if (whats.replace(/\D/g, '').length < 10) { return erro('Digite o WhatsApp com DDD.'); }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { return erro('Digite um e-mail válido.'); }
       var btn = $('fc-enviar'); btn.disabled = true; btn.textContent = 'Calculando...';
+      lead = { shop: loja, name: nome, whats: whats, email: email };
       var d = calcular();
       if (!$('fc-site').value) {
-        var resumo = 'Calculadora do furo: ' + d.faltas + ' faltas/semana · ' + brl(d.valor) + ' por banho · ' + d.semanas + ' semanas · perda ' + brl(d.faltas * d.valor * d.semanas) + '/ano';
+        var resumo = 'Calculadora do furo: ' + d.faltas + ' faltas/semana · ' + brl(d.valor) + ' por banho · ' + d.semanas + ' semanas · perda ' + brl(d.faltas * d.valor * d.semanas) + '/ano (' + brl(d.faltas * d.valor * d.semanas / 12) + '/mês)';
         try { await fetch(SHEET, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ shop: loja, name: nome, whats: whats, email: email, plan: resumo }) }); } catch (_) {}
       }
+      if ($('fc-site').value) { lead = null; }
       liberado = true;
       btn.disabled = false; btn.textContent = 'Ver o resultado';
       r.hidden = false; r.scrollIntoView({ behavior: 'smooth', block: 'start' });
