@@ -73,6 +73,25 @@
 .fc-r-note{font-size:12px!important;color:rgba(255,255,255,.6);margin-top:10px!important;text-align:center}
 .fc-r-again{font-size:13px;color:rgba(255,255,255,.6);margin:16px 0 0}
 .fc-wrap .fb-prose{margin-top:20px}
+.fc-ok{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:7px 14px;border-radius:999px;background:rgba(31,168,85,.18);color:#7BE3A6;font-size:14px;font-weight:600}
+.fc-ok svg{width:18px;height:18px;flex-shrink:0}
+.fc-cmp{font-size:17px!important;line-height:1.5;color:#fff}
+.fc-cmp strong{color:#B9A8FF}
+.fc-wa-lead{font-size:15px;line-height:1.5;color:rgba(255,255,255,.88);margin:22px 0 0}
+.fc-faro-dica{margin-top:16px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid #E3DEF5}
+.fc-faro-dica p{margin:0}
+.fc-faro-dica a{font-weight:600}
+.fd-card{margin-top:32px;background:#fff;border:1px solid #E3DEF5;border-radius:24px;padding:22px 20px}
+.fd-tag{display:inline-block;font-size:11px;font-weight:600;color:#6A4BF0;text-transform:uppercase;letter-spacing:.08em}
+.fd-quote{font-size:17px;line-height:1.6;color:#22184F;margin:10px 0 0}
+.fd-quote::before{content:"\201C"}
+.fd-quote::after{content:"\201D"}
+.fd-who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.fd-foto{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #F4F1FF;flex-shrink:0}
+.fd-nome{font-weight:600;font-size:15px;color:#22184F}
+.fd-loja{font-size:13px;color:rgba(34,24,79,.65);margin-top:2px}
+.fd-logo{width:44px;height:44px;flex-shrink:0}
+@media (min-width:768px){.fd-card{padding:30px 32px}.fd-quote{font-size:19px}.fd-foto{width:88px;height:88px}}
 @media (min-width:768px){
   .fc-card{padding:28px 28px}
   .fc-result{padding:34px 32px}
@@ -154,21 +173,23 @@
       </section>
 
       <section class="fc-result" id="fc-result" hidden aria-live="polite">
+        <p class="fc-ok" id="fc-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Recebido! Sua conta chegou aqui.</p>
         <p class="fc-r-label" id="fc-r-label">Por ano, as faltas levam</p>
         <p class="fc-r-big" id="fc-ano">R$ 0</p>
         <p class="fc-r-mes" id="fc-mes"></p>
         <p class="fc-r-conta" id="fc-conta"></p>
+        <div class="fc-r-faro" id="fc-cmp-box">
+          <p class="fc-cmp">Você perde <strong id="fc-cmp-perda">R$ 0</strong> por mês com furo. O Faro custa R$ <span data-faro-preco="mensal">42,90</span> por mês, e é ele que te ajuda a confirmar os horários pra esse dinheiro parar de escapar.</p>
+          <a href="/?convite=1" class="fb-btn fc-full">Testar 14 dias grátis, sem cartão</a>
+          <p class="fc-r-note">Plano Fundadores: R$ <span data-faro-preco="mensal">42,90</span> por mês para as 35 primeiras lojas.</p>
+        </div>
+        <p class="fc-r-um" id="fc-um"></p>
+        <p class="fc-wa-lead">Prefere conversar antes? Chame a gente no WhatsApp.</p>
         <a class="fc-wa" id="fc-wa" href="https://wa.me/5527999616454" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
           <span>Falar com o Faro no WhatsApp</span>
         </a>
         <p class="fc-wa-note">A sua conta já vai escrita na mensagem. É só apertar enviar.</p>
-        <p class="fc-r-um" id="fc-um"></p>
-        <div class="fc-r-faro">
-          <p><strong>Lembrete na véspera é o que mais ajuda a diminuir faltas.</strong> O Faro mostra os lembretes de amanhã e deixa a mensagem pronta para mandar no WhatsApp, sem caderno e sem esquecer ninguém.</p>
-          <a href="/?convite=1" class="fb-btn fc-full">Testar 14 dias grátis</a>
-          <p class="fc-r-note">Sem cartão. Plano Fundadores: R$ <span data-faro-preco="mensal">42,90</span> por mês para as 35 primeiras lojas.</p>
-        </div>
         <p class="fc-r-again">Quer testar outros números? Mude lá em cima que a conta se refaz na hora.</p>
       </section>
 
@@ -185,8 +206,27 @@
 <li><strong>Remarcar fácil:</strong> deixe claro que ele pode trocar o horário pelo WhatsApp, sem bronca.</li>
 <li><strong>Pacote com horário fixo:</strong> vira rotina, e rotina falta menos.</li>
 </ul>
+<div class="fc-faro-dica">
+<p><strong>No Faro, o lembrete de confirmação sai pronto pro WhatsApp da sua loja.</strong> Você toca, o WhatsApp abre com a mensagem escrita e é só enviar. Você não precisa lembrar de lembrar. <a href="/?convite=1">Testar 14 dias grátis</a></p>
+</div>
 <p>Tem mais ideias, com modelos de mensagem prontos, no artigo <a href="/blog/como-reduzir-faltas-banho-e-tosa">como reduzir faltas no banho e tosa</a>.</p>
       </div>
+
+      <figure class="fd-card" aria-labelledby="fd-titulo">
+        <span class="fd-tag" id="fd-titulo">Quem fez o Faro</span>
+        <blockquote class="fd-quote">Sou o Luiz, tosador e dono da Patitas. Trabalho na mesa de tosa igual você, e comigo era igual: furo toda semana. O Faro me ajudou a sair disso.</blockquote>
+        <figcaption class="fd-who">
+          <picture>
+            <source srcset="/img/luiz-patitas.webp" type="image/webp" />
+            <img class="fd-foto" src="/img/luiz-patitas.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Luiz, dono da Patitas" />
+          </picture>
+          <img class="fd-logo" src="/img/logo-patitas.png?v=2" width="112" height="112" loading="lazy" alt="Logo da Patitas" />
+          <div>
+            <div class="fd-nome">Luiz, dono da Patitas</div>
+            <div class="fd-loja">Banho e tosa em <span style="white-space:nowrap">Aracruz/ES</span></div>
+          </div>
+        </figcaption>
+      </figure>
     </div>
   </main>
   <div class="fb-bar" role="complementary" aria-label="Plano Fundadores">
@@ -223,6 +263,7 @@
         $('fc-mes').textContent = 'Agenda sem furo. Parabéns, isso é raro!';
         $('fc-conta').textContent = '';
         $('fc-um').textContent = '';
+        $('fc-cmp-box').hidden = true;
         atualizarWhats(d);
         return d;
       }
@@ -230,6 +271,8 @@
       $('fc-ano').textContent = brl(ano);
       $('fc-mes').textContent = 'Isso dá ' + brl(ano / 12) + ' por mês.';
       $('fc-conta').textContent = 'Conta: ' + d.faltas + (d.faltas === 1 ? ' falta' : ' faltas') + ' × ' + brl(d.valor) + ' × ' + d.semanas + ' semanas.';
+      $('fc-cmp-perda').textContent = brl(ano / 12);
+      $('fc-cmp-box').hidden = false;
       $('fc-um').textContent = 'Se você salvar só 1 desses horários por semana, são ' + brl(d.valor * d.semanas) + ' a mais no ano.';
       atualizarWhats(d);
       return d;
