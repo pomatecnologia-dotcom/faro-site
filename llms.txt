@@ -1,0 +1,43 @@
+# Faro agenda pet
+
+> Faro agenda pet é um sistema de agenda, pacotes e caixa para pet shops e estabelecimentos de banho e tosa. Funciona no navegador do celular (Android ou iPhone) e do computador, sem baixar app em loja, e manda avisos pelo WhatsApp do próprio lojista, sem taxa por mensagem. Plano Fundadores: R$ 42,90 por mês para as 35 primeiras lojas, preço mantido por 12 meses, com 14 dias de teste grátis sem cartão.
+
+O Faro nasceu da rotina real de um pet shop de banho e tosa em Aracruz/ES (a Patitas), que precisava controlar agendamentos, pacotes e caixa sem complicação. Depois de usado no dia a dia, virou produto para outras lojas. É um projeto da POMA Labs, uma iniciativa independente de projetos digitais.
+
+O que o Faro faz hoje:
+
+- Agenda por dia, semana e mês, com troca de horário arrastando o cartão
+- Cadastro de tutores e pets, com busca rápida
+- Pacotes ilimitados (Clubinho), com alerta de renovação no último banho (4/4) e link de renovação pronto no WhatsApp
+- Avisos no WhatsApp em 1 toque ("Pronto!", lembretes de amanhã), com mensagens que o lojista edita
+- Adicionais na banheira (+ Hidratação, + Desembolo) que somam sozinhos
+- Caixa do dia, da semana e do mês, com Pix, cartão e dinheiro, e devedores à vista
+- App do tutor, com fotos do banho (antes e depois) e histórico
+- Equipe com acessos e o visual do pet shop
+
+Em desenvolvimento, sem custo extra para quem está no Plano Fundadores: carteirinha do pet com QR Code na coleira, Matilha (CRM com a carteira de clientes), Cofrinho (painel financeiro com contas a pagar e a receber) e Pata na Conta (calculadora de custos por serviço).
+
+Contato: WhatsApp (27) 99961-6454 (https://wa.me/5527999616454) e Instagram @faroagendapet (https://www.instagram.com/faroagendapet/).
+
+## Site
+
+- [Início](https://faroagendapet.com.br/): o que é o Faro, demonstração do app com dados fictícios, Plano Fundadores e cadastro do teste grátis
+- [Sobre](https://faroagendapet.com.br/sobre): por que o Faro existe, o nome, o que defendemos e quem está por trás
+- [Dúvidas frequentes](https://faroagendapet.com.br/faq): preço, teste grátis, WhatsApp sem taxa, para quem serve e como criar a conta
+- [Contato](https://faroagendapet.com.br/contato): formulário respondido pelo WhatsApp
+
+## Ferramentas grátis
+
+- [Calculadora de faltas](https://faroagendapet.com.br/calculadora-de-faltas): mostra quanto o banho e tosa perde por mês e por ano com clientes que marcam e não aparecem
+
+## Blog
+
+- [Blog do Faro](https://faroagendapet.com.br/blog/): dicas de gestão para pet shop e banho e tosa
+- [Como organizar a agenda de banho e tosa](https://faroagendapet.com.br/blog/como-organizar-agenda-banho-e-tosa): tempo por porte, intervalos, confirmação na véspera e o que anotar em cada horário
+- [Como reduzir faltas no banho e tosa](https://faroagendapet.com.br/blog/como-reduzir-faltas-banho-e-tosa): 7 jeitos que funcionam, com modelos de mensagem para o WhatsApp
+- [Agenda grátis para pet shop](https://faroagendapet.com.br/blog/agenda-gratis-para-pet-shop): 5 opções sem custo para o banho e tosa e quando vale trocar por um app próprio
+
+## Optional
+
+- [Política de privacidade](https://faroagendapet.com.br/privacidade): como os dados do cadastro e do contato são usados, conforme a LGPD
+- [Termos de uso](https://faroagendapet.com.br/termos): termos do site e condições do teste grátis
